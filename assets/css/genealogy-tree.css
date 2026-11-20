@@ -1,0 +1,223 @@
+/* Style du conteneur de l'arbre (90vw centré) */
+.hlraiz-genealogy-wrapper {
+    width: 90vw !important;
+    max-width: 90vw !important;
+    height: 780px !important;
+    position: relative !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+    border: 1px solid #e2e8f0;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    user-select: none;
+}
+/*         .hlraiz-genealogy-wrapper {
+            position: relative;
+            width: 100%;
+            height: 780px;
+            border: 1px solid #e2e8f0;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            user-select: none;
+        } */
+        #hlraiz-genealogy-svg {
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+        #hlraiz-genealogy-svg:active {
+            cursor: grabbing;
+        }
+        .hlraiz-person-card {
+            transition: transform 0.2s ease, filter 0.2s ease;
+            cursor: pointer;
+        }
+        .hlraiz-person-card:hover {
+            filter: brightness(1.02);
+        }
+        .hlraiz-tree-link {
+            transition: stroke-width 0.2s ease, stroke-opacity 0.2s ease;
+        }
+        .hlraiz-tree-link:hover {
+            stroke-width: 4px !important;
+            stroke-opacity: 1 !important;
+        }
+        .hlraiz-toolbar {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 6px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            z-index: 10;
+        }
+        .hlraiz-toolbar button {
+            width: 34px;
+            height: 34px;
+            border: none;
+            background: #ffffff;
+            color: #334155;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            transition: all 0.15s ease;
+        }
+        .hlraiz-toolbar button:hover {
+            background: #f8fafc;
+            color: #0284c7;
+            transform: translateY(-1px);
+        }
+        .hlraiz-legend {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(8px);
+            padding: 8px 12px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            z-index: 10;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .hlraiz-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+        .hlraiz-legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* Fiche détaillée d'un individu (overlay) */
+        .hlraiz-person-card { cursor: pointer; }
+        .hlraiz-detail-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.35);
+            backdrop-filter: blur(2px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            padding: 16px;
+        }
+        .hlraiz-detail-overlay.is-open { display: flex; }
+        .hlraiz-detail-panel {
+            position: relative;
+            background: #ffffff;
+            width: 100%;
+            max-width: 460px;
+            max-height: 100%;
+            overflow-y: auto;
+            border-radius: 14px;
+            border-top: 6px solid var(--hlraiz-accent, #2563eb);
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+            padding: 22px 24px;
+            font-size: 14px;
+            color: #334155;
+        }
+        .hlraiz-detail-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            border: none;
+            background: none;
+            font-size: 22px;
+            line-height: 1;
+            color: #64748b;
+            cursor: pointer;
+        }
+        .hlraiz-detail-head { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+        .hlraiz-detail-photo {
+            width: 84px;
+            height: 84px;
+            border-radius: 12px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid var(--hlraiz-accent, #2563eb);
+        }
+        .hlraiz-detail-initial {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--hlraiz-accent, #2563eb);
+            background: var(--hlraiz-bg, #eff6ff);
+        }
+        .hlraiz-detail-name { margin: 0 0 4px; font-size: 20px; color: #0f172a; }
+        .hlraiz-detail-gen { font-size: 11px; font-weight: 700; color: var(--hlraiz-accent, #2563eb); }
+        .hlraiz-detail-dates { margin: 0 0 12px; }
+        .hlraiz-detail-section h4 {
+            margin: 14px 0 6px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+        }
+        .hlraiz-detail-links { display: flex; flex-wrap: wrap; gap: 6px; }
+        .hlraiz-detail-links button {
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 3px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            color: #0f172a;
+        }
+        .hlraiz-detail-links button:hover { background: #e2e8f0; }
+        .hlraiz-detail-bio { line-height: 1.55; }
+        .hlraiz-detail-permalink { display: inline-block; margin-top: 14px; font-size: 13px; }
+
+
+/* Carte du membre connecté (« C'est toi ! ») */
+.hlraiz-detail-me {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #f59e0b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+}
+.hlraiz-is-me .hlraiz-me-halo {
+    animation: hlraiz-me-pulse 2.4s ease-in-out infinite;
+}
+@keyframes hlraiz-me-pulse {
+    0%, 100% { fill-opacity: .55; }
+    50%      { fill-opacity: .2; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hlraiz-is-me .hlraiz-me-halo { animation: none; }
+}
