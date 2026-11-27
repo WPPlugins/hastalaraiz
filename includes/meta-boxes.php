@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function hlraiz_register_person_metaboxes() {
     add_meta_box(
         'hlraiz_person_details',
-        'Informations de l\'individu',
+        __( 'Person details', 'hastalaraiz' ),
         'hlraiz_person_metabox_callback',
         'hlraiz_person',
         'normal',
@@ -30,10 +30,11 @@ function hlraiz_admin_person_scripts( $hook ) {
         wp_enqueue_script(
             'hlraiz-admin-person-photo',
             plugin_dir_url( dirname( __FILE__ ) ) . 'assets/js/admin-person-photo.js',
-            array( 'jquery' ),
+            array( 'jquery', 'wp-i18n' ),
             filemtime( plugin_dir_path( dirname( __FILE__ ) ) . 'assets/js/admin-person-photo.js' ),
             true
         );
+        wp_set_script_translations( 'hlraiz-admin-person-photo', 'hastalaraiz', plugin_dir_path( dirname( __FILE__ ) ) . 'languages' );
     }
 }
 add_action( 'admin_enqueue_scripts', 'hlraiz_admin_person_scripts' );
@@ -47,31 +48,31 @@ function hlraiz_person_metabox_callback( $post ) {
     wp_nonce_field( 'hlraiz_save_person_meta', 'hlraiz_person_nonce' );
     ?>
     <div style="margin-bottom: 20px;">
-        <label><strong>Photo de l'individu :</strong></label>
+        <label><strong><?php esc_html_e( 'Photo:', 'hastalaraiz' ); ?></strong></label>
         <div style="margin-top: 8px; display: flex; align-items: center; gap: 16px;">
             <div id="hlraiz_photo_preview" style="width: 72px; height: 72px; border-radius: 8px; border: 2px dashed #ccd0d4; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #f6f7f7;">
                 <?php if ( $image_url ) : ?>
-                    <img src="<?php echo esc_url( $image_url ); ?>" alt="Photo" style="width: 100%; height: 100%; object-fit: cover;">
+                    <img src="<?php echo esc_url( $image_url ); ?>" alt="<?php esc_attr_e( 'Photo', 'hastalaraiz' ); ?>" style="width: 100%; height: 100%; object-fit: cover;">
                 <?php else : ?>
                     <span class="dashicons dashicons-format-image" style="font-size: 28px; width: 28px; height: 28px; color: #a7aaad;"></span>
                 <?php endif; ?>
             </div>
             <div>
                 <input type="hidden" name="hlraiz_photo_id" id="hlraiz_photo_id" value="<?php echo esc_attr( $thumbnail_id ? $thumbnail_id : '' ); ?>">
-                <button type="button" class="button" id="hlraiz_upload_photo_btn"><?php echo $image_url ? 'Changer la photo' : 'Ajouter une photo'; ?></button>
-                <button type="button" class="button-link-delete" id="hlraiz_remove_photo_btn" style="<?php echo $image_url ? 'margin-left: 10px;' : 'display:none; margin-left: 10px;'; ?>">Supprimer</button>
-                <p class="description" style="margin-top: 4px;">Cette photo apparaîtra comme une vignette à gauche du nom dans l'arbre généalogique.</p>
+                <button type="button" class="button" id="hlraiz_upload_photo_btn"><?php echo $image_url ? esc_html__( 'Change photo', 'hastalaraiz' ) : esc_html__( 'Add photo', 'hastalaraiz' ); ?></button>
+                <button type="button" class="button-link-delete" id="hlraiz_remove_photo_btn" style="<?php echo $image_url ? 'margin-left: 10px;' : 'display:none; margin-left: 10px;'; ?>"><?php esc_html_e( 'Remove', 'hastalaraiz' ); ?></button>
+                <p class="description" style="margin-top: 4px;"><?php esc_html_e( 'This photo appears as a thumbnail next to the name in the family tree.', 'hastalaraiz' ); ?></p>
             </div>
         </div>
     </div>
 
 
     <p>
-        <label for="hlraiz_birth_date"><strong>Date de naissance :</strong></label><br>
+        <label for="hlraiz_birth_date"><strong><?php esc_html_e( 'Date of birth:', 'hastalaraiz' ); ?></strong></label><br>
         <input type="date" id="hlraiz_birth_date" name="hlraiz_birth_date" value="<?php echo esc_attr( $birth_date ); ?>" style="width: 100%; max-width: 250px;">
     </p>
     <p>
-        <label for="hlraiz_death_date"><strong>Date de décès :</strong></label><br>
+        <label for="hlraiz_death_date"><strong><?php esc_html_e( 'Date of death:', 'hastalaraiz' ); ?></strong></label><br>
         <input type="date" id="hlraiz_death_date" name="hlraiz_death_date" value="<?php echo esc_attr( $death_date ); ?>" style="width: 100%; max-width: 250px;">
     </p>
     <?php
@@ -107,7 +108,7 @@ add_action( 'save_post_hlraiz_person', 'hlraiz_save_person_metabox' );
 function hlraiz_register_family_metaboxes() {
     add_meta_box(
         'hlraiz_family_details',
-        'Composition de la famille',
+        __( 'Family members', 'hastalaraiz' ),
         'hlraiz_family_metabox_callback',
         'hlraiz_family',
         'normal',
@@ -135,9 +136,9 @@ function hlraiz_family_metabox_callback( $post ) {
     ) );
     ?>
     <p>
-        <label for="hlraiz_parent_1"><strong>Parent 1 :</strong></label><br>
+        <label for="hlraiz_parent_1"><strong><?php esc_html_e( 'Parent 1:', 'hastalaraiz' ); ?></strong></label><br>
         <select name="hlraiz_parent_1" id="hlraiz_parent_1" style="width: 100%; max-width: 400px;">
-            <option value="0">— Aucun —</option>
+            <option value="0"><?php esc_html_e( '— None —', 'hastalaraiz' ); ?></option>
             <?php foreach ( $persons as $person ) : ?>
                 <option value="<?php echo esc_attr( $person->ID ); ?>" <?php selected( $parent_1, $person->ID ); ?>>
                     <?php echo esc_html( $person->post_title ); ?> (ID: <?php echo esc_html( $person->ID ); ?>)
@@ -147,9 +148,9 @@ function hlraiz_family_metabox_callback( $post ) {
     </p>
 
     <p>
-        <label for="hlraiz_parent_2"><strong>Parent 2 (Optionnel - Famille recomposée / bi-parentale) :</strong></label><br>
+        <label for="hlraiz_parent_2"><strong><?php esc_html_e( 'Parent 2 (optional):', 'hastalaraiz' ); ?></strong></label><br>
         <select name="hlraiz_parent_2" id="hlraiz_parent_2" style="width: 100%; max-width: 400px;">
-            <option value="0">— Aucun —</option>
+            <option value="0"><?php esc_html_e( '— None —', 'hastalaraiz' ); ?></option>
             <?php foreach ( $persons as $person ) : ?>
                 <option value="<?php echo esc_attr( $person->ID ); ?>" <?php selected( $parent_2, $person->ID ); ?>>
                     <?php echo esc_html( $person->post_title ); ?> (ID: <?php echo esc_html( $person->ID ); ?>)
@@ -159,11 +160,11 @@ function hlraiz_family_metabox_callback( $post ) {
     </p>
 
     <p>
-        <label><strong>Enfants de cette union :</strong></label><br>
-        <span class="description" style="display:block; margin-bottom: 5px;">Cochez un ou plusieurs enfants rattachés à cette famille :</span>
+        <label><strong><?php esc_html_e( 'Children of this union:', 'hastalaraiz' ); ?></strong></label><br>
+        <span class="description" style="display:block; margin-bottom: 5px;"><?php esc_html_e( 'Check one or more children belonging to this family:', 'hastalaraiz' ); ?></span>
         <div style="max-height: 150px; overflow-y: auto; border: 1px solid #ccd0d4; padding: 10px; background: #fff; max-width: 400px;">
             <?php if ( empty( $persons ) ) : ?>
-                <em>Aucun individu trouvé. Créez d'abord des individus.</em>
+                <em><?php esc_html_e( 'No people found. Create some people first.', 'hastalaraiz' ); ?></em>
             <?php else : ?>
                 <?php foreach ( $persons as $person ) : ?>
                     <label style="display: block; margin-bottom: 4px;">

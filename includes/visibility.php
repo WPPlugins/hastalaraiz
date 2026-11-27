@@ -55,7 +55,7 @@ function hlraiz_protect_core_rest_routes( $result, $server, $request ) {
     if ( 0 === strpos( $route, '/wp/v2/hlraiz_person' ) || 0 === strpos( $route, '/wp/v2/hlraiz_family' ) ) {
         return new WP_Error(
             'rest_forbidden',
-            'Ces données sont réservées aux membres connectés.',
+            __( 'This data is reserved for logged-in members.', 'hastalaraiz' ),
             array( 'status' => rest_authorization_required_code() )
         );
     }

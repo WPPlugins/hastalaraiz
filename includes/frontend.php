@@ -25,10 +25,11 @@ function hlraiz_register_frontend_assets() {
     wp_register_script(
         'hlraiz-genealogy-tree',
         $base_url . 'assets/js/genealogy-tree.js',
-        array( 'hlraiz-d3' ),
+        array( 'hlraiz-d3', 'wp-i18n' ),
         filemtime( $base_dir . 'assets/js/genealogy-tree.js' ),
         true
     );
+    wp_set_script_translations( 'hlraiz-genealogy-tree', 'hastalaraiz', plugin_dir_path( dirname( __FILE__ ) ) . 'languages' );
     wp_localize_script( 'hlraiz-genealogy-tree', 'hlraizSettings', array(
         'apiUrl'     => esc_url_raw( rest_url( 'hlraiz/v1/genealogy' ) ),
         'nonce'      => wp_create_nonce( 'wp_rest' ),
@@ -61,24 +62,24 @@ function hlraiz_genealogy_shortcode() {
         <svg id="hlraiz-genealogy-svg"></svg>
         
         <div class="hlraiz-toolbar">
-            <button id="hlraiz-btn-zoom-in" title="Zoom avant">+</button>
-            <button id="hlraiz-btn-zoom-out" title="Zoom arrière">−</button>
-            <button id="hlraiz-btn-zoom-reset" title="Réinitialiser la vue" style="font-size: 13px;">⤢</button>
-            <button id="hlraiz-btn-export-pdf" title="Exporter l'arbre en PDF" style="font-size: 10px; font-weight: 700;">PDF</button>
-            <button id="hlraiz-btn-find-me" title="Me trouver dans l'arbre" style="font-size: 9px; font-weight: 800; display: none;">MOI</button>
+            <button id="hlraiz-btn-zoom-in" title="<?php esc_attr_e( 'Zoom in', 'hastalaraiz' ); ?>">+</button>
+            <button id="hlraiz-btn-zoom-out" title="<?php esc_attr_e( 'Zoom out', 'hastalaraiz' ); ?>">−</button>
+            <button id="hlraiz-btn-zoom-reset" title="<?php esc_attr_e( 'Reset view', 'hastalaraiz' ); ?>" style="font-size: 13px;">⤢</button>
+            <button id="hlraiz-btn-export-pdf" title="<?php esc_attr_e( 'Export the tree as PDF', 'hastalaraiz' ); ?>" style="font-size: 10px; font-weight: 700;">PDF</button>
+            <button id="hlraiz-btn-find-me" title="<?php esc_attr_e( 'Find me in the tree', 'hastalaraiz' ); ?>" style="font-size: 9px; font-weight: 800; display: none;"><?php echo esc_html_x( 'ME', 'toolbar button: find me in the tree', 'hastalaraiz' ); ?></button>
         </div>
 
         <div class="hlraiz-legend" id="hlraiz-generation-legend"></div>
 
         <div class="hlraiz-detail-overlay" id="hlraiz-detail-overlay" aria-hidden="true">
             <div class="hlraiz-detail-panel" role="dialog" aria-modal="true" aria-labelledby="hlraiz-detail-name">
-                <button class="hlraiz-detail-close" id="hlraiz-detail-close" title="Fermer">×</button>
+                <button class="hlraiz-detail-close" id="hlraiz-detail-close" title="<?php esc_attr_e( 'Close', 'hastalaraiz' ); ?>">×</button>
                 <div id="hlraiz-detail-content"></div>
             </div>
         </div>
 
         <div id="hlraiz-tree-loading" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 14px; color: #64748b; font-weight: 500;">
-            Chargement de l'arbre...
+            <?php esc_html_e( 'Loading the tree…', 'hastalaraiz' ); ?>
         </div>
     </div>
     <?php

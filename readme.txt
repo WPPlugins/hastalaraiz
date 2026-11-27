@@ -4,7 +4,7 @@ Tags: genealogy, family tree, ancestry, family, d3
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,9 @@ The interface is currently in French only. Translations will be possible through
 
 == Changelog ==
 
+= 0.4.0 =
+* Internationalization: all strings are now in English and translatable (PHP and JavaScript), with French, Spanish, German, Italian and Brazilian Portuguese translations bundled.
+
 = 0.3.0 =
 * The initial view (and the reset button) now frames the whole tree.
 * Living tree: links grow from parents to children on load, and line-drawn tendrils sprout along them, where leaves and flowers bloom, then wilt and grow back later.
@@ -109,6 +112,9 @@ The interface is currently in French only. Translations will be possible through
 * First public alpha release.
 
 == Upgrade Notice ==
+
+= 0.4.0 =
+The plugin is now translatable; French, Spanish, German, Italian and Brazilian Portuguese translations are included.
 
 = 0.3.0 =
 The whole tree is shown at first sight, with growing links and hand-drawn flowers.

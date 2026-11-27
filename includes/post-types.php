@@ -14,16 +14,16 @@ function hlraiz_register_post_types() {
     // 1. CPT : Les Individus (hlraiz_person)
     register_post_type( 'hlraiz_person', array(
         'labels' => array(
-            'name'               => 'Individus',
-            'singular_name'      => 'Individu',
-            'add_new'            => 'Ajouter un individu',
-            'add_new_item'       => 'Ajouter un nouvel individu',
-            'edit_item'          => 'Modifier l\'individu',
-            'new_item'           => 'Nouvel individu',
-            'view_item'          => 'Voir l\'individu',
-            'search_items'       => 'Rechercher un individu',
-            'not_found'          => 'Aucun individu trouvé',
-            'not_found_in_trash' => 'Aucun individu dans la corbeille',
+            'name'               => __( 'People', 'hastalaraiz' ),
+            'singular_name'      => __( 'Person', 'hastalaraiz' ),
+            'add_new'            => __( 'Add person', 'hastalaraiz' ),
+            'add_new_item'       => __( 'Add new person', 'hastalaraiz' ),
+            'edit_item'          => __( 'Edit person', 'hastalaraiz' ),
+            'new_item'           => __( 'New person', 'hastalaraiz' ),
+            'view_item'          => __( 'View person', 'hastalaraiz' ),
+            'search_items'       => __( 'Search people', 'hastalaraiz' ),
+            'not_found'          => __( 'No people found', 'hastalaraiz' ),
+            'not_found_in_trash' => __( 'No people found in Trash', 'hastalaraiz' ),
         ),
         'public'             => true,
         'has_archive'        => true,
@@ -36,16 +36,16 @@ function hlraiz_register_post_types() {
     // 2. CPT : Les Familles / Unions (hlraiz_family)
     register_post_type( 'hlraiz_family', array(
         'labels' => array(
-            'name'               => 'Familles & Unions',
-            'singular_name'      => 'Famille / Union',
-            'add_new'            => 'Ajouter une union',
-            'add_new_item'       => 'Ajouter une nouvelle union',
-            'edit_item'          => 'Modifier l\'union',
-            'new_item'           => 'Nouvelle union',
-            'view_item'          => 'Voir l\'union',
-            'search_items'       => 'Rechercher une union',
-            'not_found'          => 'Aucune union trouvée',
-            'not_found_in_trash' => 'Aucune union dans la corbeille',
+            'name'               => __( 'Families & Unions', 'hastalaraiz' ),
+            'singular_name'      => __( 'Family / Union', 'hastalaraiz' ),
+            'add_new'            => __( 'Add union', 'hastalaraiz' ),
+            'add_new_item'       => __( 'Add new union', 'hastalaraiz' ),
+            'edit_item'          => __( 'Edit union', 'hastalaraiz' ),
+            'new_item'           => __( 'New union', 'hastalaraiz' ),
+            'view_item'          => __( 'View union', 'hastalaraiz' ),
+            'search_items'       => __( 'Search unions', 'hastalaraiz' ),
+            'not_found'          => __( 'No unions found', 'hastalaraiz' ),
+            'not_found_in_trash' => __( 'No unions found in Trash', 'hastalaraiz' ),
         ),
         'public'             => true,
         'has_archive'        => true,
@@ -89,8 +89,8 @@ add_action( 'admin_menu', 'hlraiz_register_admin_menu' );
  */
 function hlraiz_genealogie_dashboard_page() {
     echo '<div class="wrap">';
-    echo '<h1>HastaLaRaiz - Tableau de bord généalogique</h1>';
-    echo '<p>Bienvenue dans votre espace de gestion généalogique. Utilisez les sous-menus pour gérer vos <strong>Individus</strong> et vos <strong>Familles</strong>.</p>';
+    echo '<h1>' . esc_html__( 'HastaLaRaiz – Family tree dashboard', 'hastalaraiz' ) . '</h1>';
+    echo '<p>' . esc_html__( 'Welcome to your family tree workspace. Use the submenus to manage your people and your families.', 'hastalaraiz' ) . '</p>';
 
     $visibility = get_option( 'hlraiz_visibility', 'public' );
     echo '<h2>' . esc_html__( 'Visibility', 'hastalaraiz' ) . '</h2>';

@@ -1,0 +1,378 @@
+# Copyright (C) 2026 bublboblz
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: HastaLaRaiz – Family Tree & Genealogy 0.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hastalaraiz\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: \n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-27T16:51:36+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: hastalaraiz\n"
+
+#. Plugin Name of the plugin
+#: hastalaraiz.php
+msgid "HastaLaRaiz – Family Tree & Genealogy"
+msgstr ""
+
+#. Description of the plugin
+#: hastalaraiz.php
+msgid "Interactive, compact family trees for WordPress, blended families included."
+msgstr "Interaktive, kompakte Stammbäume für WordPress, Patchworkfamilien inklusive."
+
+#. Author of the plugin
+#: hastalaraiz.php
+msgid "bublboblz"
+msgstr ""
+
+#: includes/frontend.php:52
+msgid "The family tree is reserved for logged-in members."
+msgstr "Der Stammbaum ist angemeldeten Mitgliedern vorbehalten."
+
+#: includes/frontend.php:53
+msgid "Log in"
+msgstr "Anmelden"
+
+#: includes/frontend.php:65
+msgid "Zoom in"
+msgstr "Vergrößern"
+
+#: includes/frontend.php:66
+msgid "Zoom out"
+msgstr "Verkleinern"
+
+#: includes/frontend.php:67
+msgid "Reset view"
+msgstr "Ansicht zurücksetzen"
+
+#: includes/frontend.php:68
+msgid "Export the tree as PDF"
+msgstr "Stammbaum als PDF exportieren"
+
+#: includes/frontend.php:69
+msgid "Find me in the tree"
+msgstr "Mich im Stammbaum finden"
+
+#: includes/frontend.php:69
+msgctxt "toolbar button: find me in the tree"
+msgid "ME"
+msgstr "ICH"
+
+#: includes/frontend.php:76
+msgid "Close"
+msgstr "Schließen"
+
+#: includes/frontend.php:82
+msgid "Loading the tree…"
+msgstr "Stammbaum wird geladen …"
+
+#: includes/meta-boxes.php:17
+msgid "Person details"
+msgstr "Angaben zur Person"
+
+#: includes/meta-boxes.php:51
+msgid "Photo:"
+msgstr "Foto:"
+
+#: includes/meta-boxes.php:55
+msgid "Photo"
+msgstr "Foto"
+
+#: includes/meta-boxes.php:62
+#: assets/js/admin-person-photo.js:20
+msgid "Change photo"
+msgstr "Foto ändern"
+
+#: includes/meta-boxes.php:62
+#: assets/js/admin-person-photo.js:30
+msgid "Add photo"
+msgstr "Foto hinzufügen"
+
+#: includes/meta-boxes.php:63
+msgid "Remove"
+msgstr "Entfernen"
+
+#: includes/meta-boxes.php:64
+msgid "This photo appears as a thumbnail next to the name in the family tree."
+msgstr "Dieses Foto erscheint als Vorschaubild neben dem Namen im Stammbaum."
+
+#: includes/meta-boxes.php:71
+msgid "Date of birth:"
+msgstr "Geburtsdatum:"
+
+#: includes/meta-boxes.php:75
+msgid "Date of death:"
+msgstr "Sterbedatum:"
+
+#: includes/meta-boxes.php:111
+msgid "Family members"
+msgstr "Familienmitglieder"
+
+#: includes/meta-boxes.php:139
+msgid "Parent 1:"
+msgstr "Elternteil 1:"
+
+#: includes/meta-boxes.php:141
+#: includes/meta-boxes.php:153
+#: includes/user-link.php:256
+#: includes/user-link.php:333
+msgid "— None —"
+msgstr "— Keine —"
+
+#: includes/meta-boxes.php:151
+msgid "Parent 2 (optional):"
+msgstr "Elternteil 2 (optional):"
+
+#: includes/meta-boxes.php:163
+msgid "Children of this union:"
+msgstr "Kinder dieser Verbindung:"
+
+#: includes/meta-boxes.php:164
+msgid "Check one or more children belonging to this family:"
+msgstr "Wähle ein oder mehrere Kinder dieser Familie aus:"
+
+#: includes/meta-boxes.php:167
+msgid "No people found. Create some people first."
+msgstr "Keine Personen gefunden. Lege zuerst Personen an."
+
+#: includes/post-types.php:17
+msgid "People"
+msgstr "Personen"
+
+#: includes/post-types.php:18
+msgid "Person"
+msgstr "Person"
+
+#: includes/post-types.php:19
+msgid "Add person"
+msgstr "Person hinzufügen"
+
+#: includes/post-types.php:20
+msgid "Add new person"
+msgstr "Neue Person hinzufügen"
+
+#: includes/post-types.php:21
+msgid "Edit person"
+msgstr "Person bearbeiten"
+
+#: includes/post-types.php:22
+msgid "New person"
+msgstr "Neue Person"
+
+#: includes/post-types.php:23
+msgid "View person"
+msgstr "Person ansehen"
+
+#: includes/post-types.php:24
+msgid "Search people"
+msgstr "Personen durchsuchen"
+
+#: includes/post-types.php:25
+msgid "No people found"
+msgstr "Keine Personen gefunden"
+
+#: includes/post-types.php:26
+msgid "No people found in Trash"
+msgstr "Keine Personen im Papierkorb gefunden"
+
+#: includes/post-types.php:39
+msgid "Families & Unions"
+msgstr "Familien & Verbindungen"
+
+#: includes/post-types.php:40
+msgid "Family / Union"
+msgstr "Familie / Verbindung"
+
+#: includes/post-types.php:41
+msgid "Add union"
+msgstr "Verbindung hinzufügen"
+
+#: includes/post-types.php:42
+msgid "Add new union"
+msgstr "Neue Verbindung hinzufügen"
+
+#: includes/post-types.php:43
+msgid "Edit union"
+msgstr "Verbindung bearbeiten"
+
+#: includes/post-types.php:44
+msgid "New union"
+msgstr "Neue Verbindung"
+
+#: includes/post-types.php:45
+msgid "View union"
+msgstr "Verbindung ansehen"
+
+#: includes/post-types.php:46
+msgid "Search unions"
+msgstr "Verbindungen durchsuchen"
+
+#: includes/post-types.php:47
+msgid "No unions found"
+msgstr "Keine Verbindungen gefunden"
+
+#: includes/post-types.php:48
+msgid "No unions found in Trash"
+msgstr "Keine Verbindungen im Papierkorb gefunden"
+
+#: includes/post-types.php:92
+msgid "HastaLaRaiz – Family tree dashboard"
+msgstr "HastaLaRaiz – Stammbaum-Übersicht"
+
+#: includes/post-types.php:93
+msgid "Welcome to your family tree workspace. Use the submenus to manage your people and your families."
+msgstr "Willkommen in deinem Stammbaum-Bereich. Verwalte deine Personen und Familien über die Untermenüs."
+
+#: includes/post-types.php:96
+msgid "Visibility"
+msgstr "Sichtbarkeit"
+
+#: includes/post-types.php:100
+msgid "Public: everyone can see the tree"
+msgstr "Öffentlich: Alle können den Stammbaum sehen"
+
+#: includes/post-types.php:102
+msgid "Members only: the tree, its data and the person pages require a logged-in account"
+msgstr "Nur Mitglieder: Der Stammbaum, seine Daten und die Personenseiten erfordern ein angemeldetes Konto"
+
+#: includes/user-link.php:216
+msgid "Suggestion:"
+msgstr "Vorschlag:"
+
+#: includes/user-link.php:240
+msgid "Linked account"
+msgstr "Verknüpftes Konto"
+
+#: includes/user-link.php:254
+msgid "Site member who is this person:"
+msgstr "Website-Mitglied, das dieser Person entspricht:"
+
+#. translators: %s: name of the person already linked.
+#: includes/user-link.php:262
+#, php-format
+msgid "(already linked to “%s”)"
+msgstr "(bereits verknüpft mit „%s“)"
+
+#: includes/user-link.php:278
+msgid "This member will see their card highlighted in the tree."
+msgstr "Dieses Mitglied sieht seine Karte im Stammbaum hervorgehoben."
+
+#: includes/user-link.php:327
+msgid "Family tree"
+msgstr "Stammbaum"
+
+#: includes/user-link.php:330
+msgid "Person in the tree"
+msgstr "Person im Stammbaum"
+
+#. translators: %s: display name of the member already linked.
+#: includes/user-link.php:340
+#, php-format
+msgid "(already linked to %s)"
+msgstr "(bereits verknüpft mit %s)"
+
+#: includes/user-link.php:355
+msgid "This person’s card will be highlighted for this member (“That’s you!”)."
+msgstr "Die Karte dieser Person wird für dieses Mitglied hervorgehoben („Das bist du!“)."
+
+#: includes/user-link.php:386
+msgid "Tree"
+msgstr "Stammbaum"
+
+#. translators: %s: suggested person name.
+#: includes/user-link.php:404
+#, php-format
+msgid "Link to %s?"
+msgstr "Mit %s verknüpfen?"
+
+#: includes/visibility.php:58
+msgid "This data is reserved for logged-in members."
+msgstr "Diese Daten sind angemeldeten Mitgliedern vorbehalten."
+
+#: assets/js/admin-person-photo.js:11
+msgid "Select or upload a photo"
+msgstr "Foto auswählen oder hochladen"
+
+#: assets/js/admin-person-photo.js:12
+msgid "Use this photo"
+msgstr "Dieses Foto verwenden"
+
+#: assets/js/genealogy-tree.js:26
+msgid "No people found."
+msgstr "Keine Personen gefunden."
+
+#: assets/js/genealogy-tree.js:45
+msgid "Unable to load the family tree data."
+msgstr "Die Stammbaumdaten konnten nicht geladen werden."
+
+#: assets/js/genealogy-tree.js:209
+#: assets/js/genealogy-tree.js:210
+#: assets/js/genealogy-tree.js:211
+#: assets/js/genealogy-tree.js:212
+#: assets/js/genealogy-tree.js:213
+#: assets/js/genealogy-tree.js:214
+#, js-format
+msgid "Generation %s"
+msgstr "Generation %s"
+
+#: assets/js/genealogy-tree.js:941
+#: assets/js/genealogy-tree.js:1132
+#, js-format
+msgid "Born: %s"
+msgstr "Geboren: %s"
+
+#: assets/js/genealogy-tree.js:942
+#: assets/js/genealogy-tree.js:1133
+#, js-format
+msgid "Died: %s"
+msgstr "Gestorben: %s"
+
+#: assets/js/genealogy-tree.js:980
+#: assets/js/genealogy-tree.js:1150
+msgid "That’s you!"
+msgstr "Das bist du!"
+
+#. translators: %d: generation number (short badge).
+#: assets/js/genealogy-tree.js:1006
+#, js-format
+msgid "G%d"
+msgstr "G%d"
+
+#: assets/js/genealogy-tree.js:1070
+msgid "Born: —"
+msgstr "Geboren: —"
+
+#: assets/js/genealogy-tree.js:1153
+msgid "Dates unknown"
+msgstr "Daten unbekannt"
+
+#: assets/js/genealogy-tree.js:1154
+msgid "Parents"
+msgstr "Eltern"
+
+#: assets/js/genealogy-tree.js:1155
+msgid "Partner(s)"
+msgstr "Partner"
+
+#: assets/js/genealogy-tree.js:1156
+msgid "Siblings"
+msgstr "Geschwister"
+
+#: assets/js/genealogy-tree.js:1157
+msgid "Children"
+msgstr "Kinder"
+
+#: assets/js/genealogy-tree.js:1159
+msgid "View full page →"
+msgstr "Vollständige Seite ansehen →"
+
+#: assets/js/genealogy-tree.js:1310
+#, js-format
+msgid "PDF export failed: %s"
+msgstr "PDF-Export fehlgeschlagen: %s"

@@ -1,4 +1,5 @@
     (function() {
+        const { __, sprintf } = wp.i18n;
         function initGenealogyTree() {
             if (typeof d3 === "undefined") {
                 setTimeout(initGenealogyTree, 50);
@@ -22,7 +23,7 @@
                     if (loadingEl) loadingEl.style.display = "none";
                     if (!data || !data.persons || data.persons.length === 0) {
                         if (loadingEl) {
-                            loadingEl.innerText = "Aucun individu trouvé.";
+                            loadingEl.innerText = __('No people found.', 'hastalaraiz');
                             loadingEl.style.display = "block";
                         }
                         return;
@@ -31,7 +32,7 @@
                     try {
                         renderTree(data);
                     } catch (e) {
-                        console.error("Erreur lors de la génération de l'arbre :", e);
+                        console.error("HastaLaRaiz: tree rendering failed:", e);
                         if (loadingEl) {
                             loadingEl.innerText = "Erreur d'affichage : " + e.message;
                             loadingEl.style.display = "block";
@@ -41,7 +42,7 @@
                 .catch(err => {
                     console.error("Erreur API :", err);
                     if (loadingEl) {
-                        loadingEl.innerText = "Impossible de charger les données généalogiques.";
+                        loadingEl.innerText = __('Unable to load the family tree data.', 'hastalaraiz');
                         loadingEl.style.display = "block";
                     }
                 });
@@ -205,12 +206,12 @@
 
                 // Palette de couleurs distinctes par génération
                 const generationThemes = [
-                    { accent: '#2563eb', bg: '#eff6ff', border: '#bfdbfe', text: '#1e40af', label: 'Génération I' },   // Bleu Royal
-                    { accent: '#059669', bg: '#ecfdf5', border: '#a7f3d0', text: '#065f46', label: 'Génération II' },  // Émeraude
-                    { accent: '#d97706', bg: '#fffbeb', border: '#fde68a', text: '#92400e', label: 'Génération III' }, // Ambre
-                    { accent: '#7c3aed', bg: '#f5f3ff', border: '#ddd6fe', text: '#5b21b6', label: 'Génération IV' },  // Pourpre
-                    { accent: '#db2777', bg: '#fdf2f8', border: '#fbcfe8', text: '#9d174d', label: 'Génération V' },   // Framboise
-                    { accent: '#0891b2', bg: '#ecfeff', border: '#a5f3fc', text: '#155e75', label: 'Génération VI' }   // Cyan
+                    { accent: '#2563eb', bg: '#eff6ff', border: '#bfdbfe', text: '#1e40af', label: sprintf(__('Generation %s', 'hastalaraiz'), 'I') },   // Bleu Royal
+                    { accent: '#059669', bg: '#ecfdf5', border: '#a7f3d0', text: '#065f46', label: sprintf(__('Generation %s', 'hastalaraiz'), 'II') },  // Émeraude
+                    { accent: '#d97706', bg: '#fffbeb', border: '#fde68a', text: '#92400e', label: sprintf(__('Generation %s', 'hastalaraiz'), 'III') }, // Ambre
+                    { accent: '#7c3aed', bg: '#f5f3ff', border: '#ddd6fe', text: '#5b21b6', label: sprintf(__('Generation %s', 'hastalaraiz'), 'IV') },  // Pourpre
+                    { accent: '#db2777', bg: '#fdf2f8', border: '#fbcfe8', text: '#9d174d', label: sprintf(__('Generation %s', 'hastalaraiz'), 'V') },   // Framboise
+                    { accent: '#0891b2', bg: '#ecfeff', border: '#a5f3fc', text: '#155e75', label: sprintf(__('Generation %s', 'hastalaraiz'), 'VI') }   // Cyan
                 ];
 
                 function getGenTheme(depth) {
@@ -937,8 +938,8 @@
 
                     // Tooltip natif SVG
                     let tooltipText = person.name || '';
-                    if (person.birth_date) tooltipText += `\nNaissance : ${person.birth_date}`;
-                    if (person.death_date) tooltipText += `\nDécès : ${person.death_date}`;
+                    if (person.birth_date) tooltipText += '\n' + sprintf(__('Born: %s', 'hastalaraiz'), person.birth_date);
+                    if (person.death_date) tooltipText += '\n' + sprintf(__('Died: %s', 'hastalaraiz'), person.death_date);
                     card.append("title").text(tooltipText);
                     if (personsMap[person.id]) personsMap[person.id]._depth = depth; // pour la navigation entre fiches
                     card.on("click", (event) => {
@@ -976,7 +977,7 @@
                             .attr("font-size", "9px")
                             .attr("font-weight", "800")
                             .attr("fill", "#ffffff")
-                            .text("C'est toi !");
+                            .text(__('That’s you!', 'hastalaraiz'));
                     }
 
                     // Badge de génération discret en haut à droite
@@ -1002,7 +1003,7 @@
                         .attr("font-size", "8px")
                         .attr("font-weight", "700")
                         .attr("fill", theme.text)
-                        .text(`G${depth + 1}`);
+                        .text(sprintf(/* translators: %d: generation number (short badge). */ __('G%d', 'hastalaraiz'), depth + 1));
 
                     // Vignette photo avec masque rectangulaire ou placeholder
                     if (person.photo) {
@@ -1066,7 +1067,7 @@
                         .text(displayName);
 
                     // Date de naissance
-                    let birthText = person.birth_date ? `° ${person.birth_date}` : 'Né(e) : —';
+                    let birthText = person.birth_date ? `° ${person.birth_date}` : __('Born: —', 'hastalaraiz');
                     if (birthText.length > 13) {
                         birthText = birthText.substring(0, 11) + '…';
                     }
@@ -1128,8 +1129,8 @@
                         : `<div class="hlraiz-detail-photo hlraiz-detail-initial">${escapeHtml((person.name || '?').trim().charAt(0).toUpperCase())}</div>`;
 
                     let dates = [];
-                    if (person.birth_date) dates.push(`Naissance : <strong>${escapeHtml(person.birth_date)}</strong>`);
-                    if (person.death_date) dates.push(`Décès : <strong>${escapeHtml(person.death_date)}</strong>`);
+                    if (person.birth_date) dates.push(sprintf(escapeHtml(__('Born: %s', 'hastalaraiz')), `<strong>${escapeHtml(person.birth_date)}</strong>`));
+                    if (person.death_date) dates.push(sprintf(escapeHtml(__('Died: %s', 'hastalaraiz')), `<strong>${escapeHtml(person.death_date)}</strong>`));
 
                     let rel = getRelatives(personId);
                     const section = (title, ids) => ids.length ? `
@@ -1146,16 +1147,16 @@
                             <div>
                                 <h3 class="hlraiz-detail-name" id="hlraiz-detail-name">${escapeHtml(person.name || 'Inconnu')}</h3>
                                 ${depth !== undefined ? `<span class="hlraiz-detail-gen">${escapeHtml(theme.label || '')}</span>` : ''}
-                                ${data.me && personId === data.me ? `<span class="hlraiz-detail-me">C'est toi !</span>` : ''}
+                                ${data.me && personId === data.me ? `<span class="hlraiz-detail-me">${escapeHtml(__('That’s you!', 'hastalaraiz'))}</span>` : ''}
                             </div>
                         </div>
-                        <p class="hlraiz-detail-dates">${dates.length ? dates.join('<br>') : 'Dates inconnues'}</p>
-                        ${section('Parents', rel.parents)}
-                        ${section('Conjoint(s)', rel.spouses)}
-                        ${section('Frères et sœurs', rel.siblings)}
-                        ${section('Enfants', rel.children)}
+                        <p class="hlraiz-detail-dates">${dates.length ? dates.join('<br>') : escapeHtml(__('Dates unknown', 'hastalaraiz'))}</p>
+                        ${section(escapeHtml(__('Parents', 'hastalaraiz')), rel.parents)}
+                        ${section(escapeHtml(__('Partner(s)', 'hastalaraiz')), rel.spouses)}
+                        ${section(escapeHtml(__('Siblings', 'hastalaraiz')), rel.siblings)}
+                        ${section(escapeHtml(__('Children', 'hastalaraiz')), rel.children)}
                         ${person.bio ? `<div class="hlraiz-detail-section"><h4>Biographie</h4><div class="hlraiz-detail-bio">${person.bio}</div></div>` : ''}
-                        ${person.permalink ? `<a class="hlraiz-detail-permalink" href="${escapeHtml(person.permalink)}">Voir la page complète →</a>` : ''}
+                        ${person.permalink ? `<a class="hlraiz-detail-permalink" href="${escapeHtml(person.permalink)}">${escapeHtml(__('View full page →', 'hastalaraiz'))}</a>` : ''}
                     `;
 
                     contentEl.querySelectorAll("[data-person]").forEach(btn => {
@@ -1306,7 +1307,7 @@
                         exportTreePdf()
                             .catch(err => {
                                 console.error("Erreur export PDF :", err);
-                                alert("L'export PDF a échoué : " + err.message);
+                                alert(sprintf(__('PDF export failed: %s', 'hastalaraiz'), err.message));
                             })
                             .finally(() => {
                                 btnExportPdf.disabled = false;

@@ -213,7 +213,7 @@ function hlraiz_render_suggestions( $select_id, $items ) {
     if ( ! $items ) {
         return;
     }
-    echo '<p class="hlraiz-suggestions" style="margin:.5em 0 0;">Suggestion : ';
+    echo '<p class="hlraiz-suggestions" style="margin:.5em 0 0;">' . esc_html__( 'Suggestion:', 'hastalaraiz' ) . ' ';
     $buttons = array();
     foreach ( $items as $value => $label ) {
         $buttons[] = sprintf(
@@ -237,7 +237,7 @@ function hlraiz_register_user_link_metabox() {
     }
     add_meta_box(
         'hlraiz_person_user_link',
-        'Compte associé',
+        __( 'Linked account', 'hastalaraiz' ),
         'hlraiz_user_link_metabox_callback',
         'hlraiz_person',
         'side',
@@ -251,14 +251,15 @@ function hlraiz_user_link_metabox_callback( $post ) {
     $linked  = hlraiz_get_user_person_map();
     wp_nonce_field( 'hlraiz_user_link_person', 'hlraiz_user_link_nonce' );
     ?>
-    <p><label for="hlraiz_linked_user">Membre du site qui correspond à cette personne :</label></p>
+    <p><label for="hlraiz_linked_user"><?php esc_html_e( 'Site member who is this person:', 'hastalaraiz' ); ?></label></p>
     <select name="hlraiz_linked_user" id="hlraiz_linked_user" style="width:100%;">
-        <option value="0">— Aucun —</option>
+        <option value="0"><?php esc_html_e( '— None —', 'hastalaraiz' ); ?></option>
         <?php foreach ( get_users( array( 'orderby' => 'display_name' ) ) as $u ) : ?>
             <?php
             $note = '';
             if ( isset( $linked[ $u->ID ] ) && (int) $linked[ $u->ID ]->ID !== (int) $post->ID ) {
-                $note = ' (déjà lié à « ' . $linked[ $u->ID ]->post_title . ' »)';
+                /* translators: %s: name of the person already linked. */
+                $note = ' ' . sprintf( __( '(already linked to “%s”)', 'hastalaraiz' ), $linked[ $u->ID ]->post_title );
             }
             ?>
             <option value="<?php echo esc_attr( $u->ID ); ?>" <?php selected( $current, $u->ID ); ?>>
@@ -274,7 +275,7 @@ function hlraiz_user_link_metabox_callback( $post ) {
         }
         hlraiz_render_suggestions( 'hlraiz_linked_user', $items );
     }
-    echo '<p class="description">Ce membre verra sa carte mise en évidence dans l\'arbre.</p>';
+    echo '<p class="description">' . esc_html__( 'This member will see their card highlighted in the tree.', 'hastalaraiz' ) . '</p>';
 }
 
 function hlraiz_save_user_link_metabox( $post_id ) {
@@ -323,19 +324,20 @@ function hlraiz_user_profile_field( $user ) {
     }
     wp_nonce_field( 'hlraiz_user_link_profile', 'hlraiz_user_link_profile_nonce' );
     ?>
-    <h2>Arbre généalogique</h2>
+    <h2><?php esc_html_e( 'Family tree', 'hastalaraiz' ); ?></h2>
     <table class="form-table" role="presentation">
         <tr>
-            <th><label for="hlraiz_linked_person">Individu dans l'arbre</label></th>
+            <th><label for="hlraiz_linked_person"><?php esc_html_e( 'Person in the tree', 'hastalaraiz' ); ?></label></th>
             <td>
                 <select name="hlraiz_linked_person" id="hlraiz_linked_person">
-                    <option value="0">— Aucun —</option>
+                    <option value="0"><?php esc_html_e( '— None —', 'hastalaraiz' ); ?></option>
                     <?php foreach ( $persons as $p ) : ?>
                         <?php
                         $note = '';
                         if ( isset( $taken[ $p->ID ] ) && (int) $taken[ $p->ID ] !== (int) $user->ID ) {
                             $other = get_userdata( $taken[ $p->ID ] );
-                            $note  = $other ? ' (déjà lié à ' . $other->display_name . ')' : '';
+                            /* translators: %s: display name of the member already linked. */
+                            $note  = $other ? ' ' . sprintf( __( '(already linked to %s)', 'hastalaraiz' ), $other->display_name ) : '';
                         }
                         ?>
                         <option value="<?php echo esc_attr( $p->ID ); ?>" <?php selected( $current, $p->ID ); ?>><?php echo esc_html( $p->post_title . $note ); ?></option>
@@ -350,7 +352,7 @@ function hlraiz_user_profile_field( $user ) {
                     hlraiz_render_suggestions( 'hlraiz_linked_person', $items );
                 }
                 ?>
-                <p class="description">La carte de cette personne sera mise en évidence pour ce membre (« C'est toi ! »).</p>
+                <p class="description"><?php esc_html_e( 'This person’s card will be highlighted for this member (“That’s you!”).', 'hastalaraiz' ); ?></p>
             </td>
         </tr>
     </table>
@@ -381,7 +383,7 @@ add_action( 'edit_user_profile_update', 'hlraiz_save_user_profile_field' );
 
 function hlraiz_users_columns( $columns ) {
     if ( hlraiz_can_link_users() ) {
-        $columns['hlraiz_person'] = 'Arbre';
+        $columns['hlraiz_person'] = __( 'Tree', 'hastalaraiz' );
     }
     return $columns;
 }
@@ -399,7 +401,7 @@ function hlraiz_users_column_content( $output, $column, $user_id ) {
     $user = get_userdata( $user_id );
     $sugg = $user ? hlraiz_suggest_persons_for_user( $user ) : array();
     if ( $sugg ) {
-        return '<span style="color:#996800;">' . esc_html( 'À lier ? ' . $sugg[0]->post_title ) . '</span>';
+        return '<span style="color:#996800;">' . esc_html( sprintf( /* translators: %s: suggested person name. */ __( 'Link to %s?', 'hastalaraiz' ), $sugg[0]->post_title ) ) . '</span>';
     }
     return '<span aria-hidden="true">—</span>';
 }

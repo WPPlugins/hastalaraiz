@@ -1,14 +1,15 @@
 <?php
 /**
  * Plugin Name: HastaLaRaiz – Family Tree & Genealogy
- * Description: Extension WordPress open source pour gérer des arbres généalogiques interactifs et familles recomposées.
- * Version: 0.3.0
+ * Description: Interactive, compact family trees for WordPress, blended families included.
+ * Version: 0.4.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: bublboblz
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: hastalaraiz
+ * Domain Path: /languages
  *
  * À propos du nom : ce plugin s'appelait auparavant « Généalogie ». Ce nom a été
  * jugé trop générique lors de la revue du répertoire WordPress.org (octobre 2026),
@@ -21,6 +22,12 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
+
+// Traductions embarquées (repli tant que les paquets de langue WordPress.org ne sont pas disponibles)
+function hlraiz_load_textdomain() {
+    load_plugin_textdomain( 'hastalaraiz', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+}
+add_action( 'init', 'hlraiz_load_textdomain', 1 );
 
 // 0. Migration des anciens noms internes
 require_once plugin_dir_path( __FILE__ ) . 'includes/migration.php';
