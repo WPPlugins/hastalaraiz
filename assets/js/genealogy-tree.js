@@ -223,7 +223,11 @@
                     { accent: '#0891b2', bg: '#ecfeff', border: '#a5f3fc', text: '#155e75', label: sprintf(__('Generation %s', 'hastalaraiz'), 'VI') }   // Cyan
                 ];
 
+                // Amis de la famille : couleur à part, hors des générations.
+                const friendTheme = { accent: '#0d9488', bg: '#f0fdfa', border: '#99f6e4', text: '#115e59', label: __('Friends of the family', 'hastalaraiz') };
+
                 function getGenTheme(depth) {
+                    if (depth === 'friend') return friendTheme;
                     return generationThemes[depth % generationThemes.length];
                 }
 
@@ -348,6 +352,7 @@
                     'step-child': [_x('Stepson', 'kinship, male', 'hastalaraiz'), _x('Stepdaughter', 'kinship, female', 'hastalaraiz')],
                     'parent-in-law': [_x('Father-in-law', 'kinship, male', 'hastalaraiz'), _x('Mother-in-law', 'kinship, female', 'hastalaraiz')],
                     'child-in-law': [_x('Son-in-law', 'kinship, male', 'hastalaraiz'), _x('Daughter-in-law', 'kinship, female', 'hastalaraiz')],
+                    'friend': [_x('Friend', 'kinship, male', 'hastalaraiz'), _x('Friend', 'kinship, female', 'hastalaraiz')],
                     'sibling-in-law': [_x('Brother-in-law', 'kinship, male', 'hastalaraiz'), _x('Sister-in-law', 'kinship, female', 'hastalaraiz')]
                 };
 
@@ -391,7 +396,7 @@
                     if (!data.me || !personsMap[data.me] || id === data.me) return null;
                     if (id in kinshipCache) return kinshipCache[id];
                     let meAnc = kinshipCache._meAnc || (kinshipCache._meAnc = ancestorsOf(data.me));
-                    let key = bloodKey(meAnc, id);
+                    let key = personsMap[id] && personsMap[id].friend_of === data.me ? 'friend' : bloodKey(meAnc, id);
                     if (!key || !KINSHIP[key]) {
                         let mySpouses = spousesOf[data.me] || new Set();
                         let theirSpouses = [...(spousesOf[id] || [])];
@@ -1048,6 +1053,106 @@
                     }
                 });
 
+                // ---------------------------------------------------------------
+                // Amis de la famille : rattachés à une personne de l'arbre (« ami·e de »),
+                // placés à côté d'elle, sur une place libre, et reliés par un trait pointillé.
+                // ---------------------------------------------------------------
+                const cardRects = {};   // id → {x, y} (coin supérieur gauche, repère de l'arbre)
+                allNodes.forEach(node => {
+                    let chain = node.chain || [];
+                    let N = Math.max(1, chain.length);
+                    let totalWidth = node.totalWidth || (N * cardWidth + (N - 1) * spouseGap);
+                    chain.forEach((person, idx) => {
+                        if (person) cardRects[person.id] = { x: node.x - totalWidth / 2 + idx * (cardWidth + spouseGap), y: node.y };
+                    });
+                });
+
+                // Points le long des liens familiaux : une carte d'ami ne doit pas se poser dessus.
+                const linkPoints = [];
+                linkGroup.selectAll("path").each(function () {
+                    let len = this.getTotalLength ? this.getTotalLength() : 0;
+                    for (let l = 0; l <= len; l += 10) {
+                        let p = this.getPointAtLength(l);
+                        linkPoints.push([p.x, p.y]);
+                    }
+                });
+
+                function overlaps(x, y) {
+                    const m = 14;
+                    return Object.values(cardRects).some(r =>
+                        x < r.x + cardWidth + m && x + cardWidth + m > r.x && y < r.y + cardHeight + m && y + cardHeight + m > r.y)
+                        || linkPoints.some(([px, py]) => px > x - 8 && px < x + cardWidth + 8 && py > y - 8 && py < y + cardHeight + 8);
+                }
+
+                function freeSpotNear(anchor) {
+                    const stepX = cardWidth + 24, stepY = cardHeight + 30;
+                    let candidates = [];
+                    for (let dx = -4; dx <= 4; dx++) {
+                        for (let dy = -2; dy <= 4; dy++) {
+                            if (!dx && !dy) continue;
+                            // Préférence : en dessous et à droite, puis au plus près.
+                            let cost = Math.hypot(dx * 1.1, dy) + (dy < 0 ? 1.5 : 0) + (dx < 0 ? 0.3 : 0);
+                            candidates.push({ x: anchor.x + dx * stepX, y: anchor.y + dy * stepY, cost });
+                        }
+                    }
+                    candidates.sort((a, b) => a.cost - b.cost);
+                    let spot = candidates.find(c => !overlaps(c.x, c.y));
+                    // Repli : tout à droite de l'arbre, à la hauteur de la personne.
+                    if (!spot) {
+                        let maxX = Math.max(...Object.values(cardRects).map(r => r.x));
+                        spot = { x: maxX + stepX, y: anchor.y };
+                    }
+                    return spot;
+                }
+
+                const friendIds = [];
+                let pending = Object.keys(personsMap).filter(id => personsMap[id].friend_of && !cardRects[id]);
+                // Plusieurs passes : un ami peut être rattaché à un autre ami.
+                for (let pass = 0; pass < 5 && pending.length; pass++) {
+                    pending = pending.filter(id => {
+                        let anchor = cardRects[personsMap[id].friend_of];
+                        if (!anchor) return true;
+                        cardRects[id] = freeSpotNear(anchor);
+                        personsMap[id]._friend = true;
+                        friendIds.push(id);
+                        return false;
+                    });
+                }
+
+                friendIds.forEach(id => {
+                    let a = cardRects[personsMap[id].friend_of], f = cardRects[id];
+                    let x1 = a.x + cardWidth / 2, y1 = a.y + cardHeight / 2;
+                    let x2 = f.x + cardWidth / 2, y2 = f.y + cardHeight / 2;
+                    // Le trait part du bord de la carte la plus proche (dessous, dessus ou côté).
+                    if (Math.abs(y2 - y1) > cardHeight) {
+                        y1 += (y2 > y1 ? 1 : -1) * cardHeight / 2;
+                        y2 += (y2 > y1 ? -1 : 1) * cardHeight / 2;
+                    } else {
+                        x1 += (x2 > x1 ? 1 : -1) * cardWidth / 2;
+                        x2 += (x2 > x1 ? -1 : 1) * cardWidth / 2;
+                    }
+                    let my = (y1 + y2) / 2;
+                    linkGroup.append("path")
+                        .attr("class", "hlraiz-friend-link")
+                        .attr("d", `M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`)
+                        .attr("fill", "none")
+                        .attr("stroke", friendTheme.accent)
+                        .attr("stroke-width", 2)
+                        .attr("stroke-dasharray", "2,5")
+                        .attr("stroke-linecap", "round");
+                    drawCard(nodeGroup, f.x, f.y, personsMap[id], friendTheme, 'friend', 0, 0);
+                });
+
+                if (friendIds.length && legendContainer) {
+                    let item = document.createElement("div");
+                    item.className = "hlraiz-legend-item";
+                    item.style.backgroundColor = friendTheme.bg;
+                    item.style.color = friendTheme.text;
+                    item.style.border = `1px dashed ${friendTheme.accent}`;
+                    item.innerHTML = `<span class="hlraiz-legend-dot" style="background-color: ${friendTheme.accent}"></span>${escapeHtml(friendTheme.label)}`;
+                    legendContainer.appendChild(item);
+                }
+
                 function drawCard(container, x, y, person, theme, depth, originX = 0, originY = 0) {
                     if (!person) return;
 
@@ -1151,7 +1256,7 @@
                     }
 
                     // Badge de génération discret en haut à droite
-                    let badgeText = sprintf(/* translators: %d: generation number (short badge). */ __('G%d', 'hastalaraiz'), depth + 1);
+                    let badgeText = depth === 'friend' ? '♥' : sprintf(/* translators: %d: generation number (short badge). */ __('G%d', 'hastalaraiz'), depth + 1);
                     let badgeW = 22;
                     let badgeH = 12;
                     let badgeX = cardWidth - badgeW - 5;
@@ -1270,7 +1375,9 @@
                         }
                     });
                     const uniq = arr => [...new Set(arr)].filter(id => personsMap[id]);
-                    return { parents: uniq(parents), spouses: uniq(spouses), siblings: uniq(siblings), children: uniq(children) };
+                    let friendOf = personsMap[personId] && personsMap[personId].friend_of ? [personsMap[personId].friend_of] : [];
+                    let friends = Object.keys(personsMap).filter(id => personsMap[id].friend_of === personId);
+                    return { parents: uniq(parents), spouses: uniq(spouses), siblings: uniq(siblings), children: uniq(children), friendOf: uniq(friendOf), friends: uniq(friends) };
                 }
 
                 const overlayEl = document.getElementById("hlraiz-detail-overlay");
@@ -1327,6 +1434,8 @@
                         ${section(escapeHtml(__('Partner(s)', 'hastalaraiz')), rel.spouses)}
                         ${section(escapeHtml(__('Siblings', 'hastalaraiz')), rel.siblings)}
                         ${section(escapeHtml(__('Children', 'hastalaraiz')), rel.children)}
+                        ${section(escapeHtml(__('Friend of', 'hastalaraiz')), rel.friendOf)}
+                        ${section(escapeHtml(__('Friends', 'hastalaraiz')), rel.friends)}
                         ${person.bio ? `<div class="hlraiz-detail-section"><h4>${escapeHtml(__('Biography', 'hastalaraiz'))}</h4><div class="hlraiz-detail-bio">${person.bio}</div></div>` : ''}
                         ${person.permalink ? `<a class="hlraiz-detail-permalink" href="${escapeHtml(person.permalink)}">${escapeHtml(__('View full page →', 'hastalaraiz'))}</a>` : ''}
                     `;

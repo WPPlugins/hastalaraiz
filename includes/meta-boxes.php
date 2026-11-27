@@ -41,6 +41,7 @@ add_action( 'admin_enqueue_scripts', 'hlraiz_admin_person_scripts' );
 
 function hlraiz_person_metabox_callback( $post ) {
     $gender       = (string) get_post_meta( $post->ID, '_hlraiz_gender', true );
+    $friend_of    = (int) get_post_meta( $post->ID, '_hlraiz_friend_of', true );
     $thumbnail_id = get_post_thumbnail_id( $post->ID );
     $image_url    = $thumbnail_id ? wp_get_attachment_image_url( $thumbnail_id, 'thumbnail' ) : '';
 
@@ -74,6 +75,16 @@ function hlraiz_person_metabox_callback( $post ) {
             <?php endforeach; ?>
         </select>
         <span class="description"><?php esc_html_e( 'Optional. Used to write “Born” correctly and to show the family relationship (“Aunt”, “Grandpa”…) on the cards; without it, no relationship is shown.', 'hastalaraiz' ); ?></span>
+    </p>
+    <p>
+        <label for="hlraiz_friend_of"><strong><?php esc_html_e( 'Friend of:', 'hastalaraiz' ); ?></strong></label><br>
+        <select id="hlraiz_friend_of" name="hlraiz_friend_of" style="width: 100%; max-width: 400px;">
+            <option value="0"><?php esc_html_e( '— None —', 'hastalaraiz' ); ?></option>
+            <?php foreach ( get_posts( array( 'post_type' => 'hlraiz_person', 'posts_per_page' => -1, 'orderby' => 'title', 'order' => 'ASC', 'exclude' => array( $post->ID ) ) ) as $other ) : ?>
+                <option value="<?php echo esc_attr( $other->ID ); ?>" <?php selected( $friend_of, $other->ID ); ?>><?php echo esc_html( $other->post_title ); ?></option>
+            <?php endforeach; ?>
+        </select>
+        <span class="description"><?php esc_html_e( 'For a friend of the family: the person they are attached to in the tree. Leave empty for family members.', 'hastalaraiz' ); ?></span>
     </p>
     <?php
     hlraiz_date_fields( 'birth', __( 'Date of birth:', 'hastalaraiz' ), $post->ID );
@@ -176,6 +187,14 @@ function hlraiz_save_person_metabox( $post_id ) {
 
     foreach ( array( 'birth', 'death' ) as $kind ) {
         hlraiz_save_date_fields( $post_id, $kind );
+    }
+    if ( isset( $_POST['hlraiz_friend_of'] ) ) {
+        $friend_of = absint( $_POST['hlraiz_friend_of'] );
+        if ( $friend_of && $friend_of !== (int) $post_id && 'hlraiz_person' === get_post_type( $friend_of ) ) {
+            update_post_meta( $post_id, '_hlraiz_friend_of', $friend_of );
+        } else {
+            delete_post_meta( $post_id, '_hlraiz_friend_of' );
+        }
     }
     if ( isset( $_POST['hlraiz_gender'] ) ) {
         $gender = sanitize_key( wp_unslash( $_POST['hlraiz_gender'] ) );

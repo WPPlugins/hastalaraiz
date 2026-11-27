@@ -4,7 +4,7 @@ Tags: genealogy, family tree, ancestry, family, d3
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.1
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,7 @@ It was designed for real-life families: several successive partners, children fr
 * **Blended families**: successive partners are placed side by side, and the children of each union hang from the right couple.
 * **Compact layout**: siblings cascade diagonally by birth order (eldest highest and leftmost), so wide families take far less horizontal space. When no birth date is known, alphabetical order is used.
 * **Colour-coded generations** with a legend.
+* **Friends of the family**: attach a friend to someone of the tree; they are drawn next to them, with a dotted line and their own colour.
 * **Family relationships**: a logged-in member linked to a person sees each relative labelled from their own point of view (Mom, Grandpa, Aunt, Cousin, Brother-in-law…).
 * **Dashboard**: a 3-step getting-started guide, the state of your tree (people missing from the tree, missing birth dates) and the visibility setting.
 * **Detail card**: click on a person to open a full card (photo, dates, parents, partners, siblings, children, biography) over the tree, and jump from one relative to another.
@@ -92,6 +93,11 @@ Yes. The plugin is fully translatable through translate.wordpress.org, and Frenc
 
 == Changelog ==
 
+= 0.6.0 =
+* Friends of the family: a person can be attached to someone of the tree as a friend ("Friend of" field). Friends are drawn next to that person, with their own colour and a dotted line, listed in the legend and in the detail card.
+* The logged-in member sees "Friend" on the cards of their own friends.
+* New `hlraiz_genealogy_data` filter to adjust the tree data before it is sent.
+
 = 0.5.1 =
 * Smartphones: full-screen button, readable initial view centred on your own card, and one finger now scrolls the page (two fingers move the tree).
 
@@ -127,6 +133,9 @@ Yes. The plugin is fully translatable through translate.wordpress.org, and Frenc
 * First public alpha release.
 
 == Upgrade Notice ==
+
+= 0.6.0 =
+Friends of the family can now appear in the tree, next to the person they are attached to.
 
 = 0.5.1 =
 Better family tree on smartphones: full screen, readable initial view, page scrolling with one finger.

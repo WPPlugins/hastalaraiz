@@ -74,68 +74,69 @@ msgstr "Chargement de l’arbre…"
 msgid "Person details"
 msgstr "Informations de l’individu"
 
-#: includes/meta-boxes.php:50
+#: includes/meta-boxes.php:51
 msgid "Photo:"
 msgstr "Photo :"
 
-#: includes/meta-boxes.php:54
+#: includes/meta-boxes.php:55
 msgid "Photo"
 msgstr "Photo"
 
-#: includes/meta-boxes.php:61
+#: includes/meta-boxes.php:62
 #: assets/js/admin-person-photo.js:20
 msgid "Change photo"
 msgstr "Changer la photo"
 
-#: includes/meta-boxes.php:61
+#: includes/meta-boxes.php:62
 #: assets/js/admin-person-photo.js:30
 msgid "Add photo"
 msgstr "Ajouter une photo"
 
-#: includes/meta-boxes.php:62
+#: includes/meta-boxes.php:63
 msgid "Remove"
 msgstr "Supprimer"
 
-#: includes/meta-boxes.php:63
+#: includes/meta-boxes.php:64
 msgid "This photo appears as a thumbnail next to the name in the family tree."
 msgstr "Cette photo apparaît en vignette à côté du nom dans l’arbre généalogique."
 
-#: includes/meta-boxes.php:79
+#: includes/meta-boxes.php:90
 msgid "Date of birth:"
 msgstr "Date de naissance :"
 
-#: includes/meta-boxes.php:80
+#: includes/meta-boxes.php:91
 msgid "Date of death:"
 msgstr "Date de décès :"
 
-#: includes/meta-boxes.php:207
+#: includes/meta-boxes.php:226
 msgid "Family members"
 msgstr "Composition de la famille"
 
-#: includes/meta-boxes.php:235
+#: includes/meta-boxes.php:254
 msgid "Parent 1:"
 msgstr "Parent 1 :"
 
-#: includes/meta-boxes.php:237
-#: includes/meta-boxes.php:249
+#: includes/meta-boxes.php:82
+#: includes/meta-boxes.php:256
+#: includes/meta-boxes.php:268
 #: includes/user-link.php:256
 #: includes/user-link.php:333
 msgid "— None —"
 msgstr "— Aucun —"
 
-#: includes/meta-boxes.php:247
+#: includes/meta-boxes.php:266
 msgid "Parent 2 (optional):"
 msgstr "Parent 2 (facultatif) :"
 
-#: includes/meta-boxes.php:259
+#: includes/meta-boxes.php:278
 msgid "Children of this union:"
 msgstr "Enfants de cette union :"
 
-#: includes/meta-boxes.php:260
+#: includes/meta-boxes.php:279
 msgid "Check one or more children belonging to this family:"
 msgstr "Cochez un ou plusieurs enfants rattachés à cette famille :"
 
-#: includes/meta-boxes.php:263
+#: includes/meta-boxes.php:282
 msgid "No people found. Create some people first."
 msgstr "Aucun individu trouvé. Créez d’abord des individus."
 
@@ -322,58 +323,58 @@ msgstr "Impossible de charger les données généalogiques."
 msgid "Generation %s"
 msgstr "Génération %s"
 
-#: assets/js/genealogy-tree.js:1087
-#: assets/js/genealogy-tree.js:1303
+#: assets/js/genealogy-tree.js:1192
+#: assets/js/genealogy-tree.js:1410
 #, js-format
 msgid "Born: %s"
 msgstr "Naissance : %s"
 
-#: assets/js/genealogy-tree.js:1088
-#: assets/js/genealogy-tree.js:1304
+#: assets/js/genealogy-tree.js:1193
+#: assets/js/genealogy-tree.js:1411
 #, js-format
 msgid "Died: %s"
 msgstr "Décès : %s"
 
-#: assets/js/genealogy-tree.js:1126
-#: assets/js/genealogy-tree.js:1322
+#: assets/js/genealogy-tree.js:1231
+#: assets/js/genealogy-tree.js:1429
 msgid "That’s you!"
 msgstr "C’est toi !"
 
 #. translators: %d: generation number (short badge).
-#: assets/js/genealogy-tree.js:1154
+#: assets/js/genealogy-tree.js:1259
 #, js-format
 msgid "G%d"
 msgstr "G%d"
 
-#: assets/js/genealogy-tree.js:324
+#: assets/js/genealogy-tree.js:328
 msgid "Born: —"
 msgstr "Né(e) : —"
 
-#: assets/js/genealogy-tree.js:1325
+#: assets/js/genealogy-tree.js:1432
 msgid "Dates unknown"
 msgstr "Dates inconnues"
 
-#: assets/js/genealogy-tree.js:1326
+#: assets/js/genealogy-tree.js:1433
 msgid "Parents"
 msgstr "Parents"
 
-#: assets/js/genealogy-tree.js:1327
+#: assets/js/genealogy-tree.js:1434
 msgid "Partner(s)"
 msgstr "Conjoint(s)"
 
-#: assets/js/genealogy-tree.js:1328
+#: assets/js/genealogy-tree.js:1435
 msgid "Siblings"
 msgstr "Frères et sœurs"
 
-#: assets/js/genealogy-tree.js:1329
+#: assets/js/genealogy-tree.js:1436
 msgid "Children"
 msgstr "Enfants"
 
-#: assets/js/genealogy-tree.js:1331
+#: assets/js/genealogy-tree.js:1440
 msgid "View full page →"
 msgstr "Voir la page complète →"
 
-#: assets/js/genealogy-tree.js:1519
+#: assets/js/genealogy-tree.js:1628
 #, js-format
 msgid "PDF export failed: %s"
 msgstr "L’export PDF a échoué : %s"
@@ -542,274 +543,304 @@ msgstr "Aider à traduire l’extension"
 msgid "Like it? Leave a review"
 msgstr "Elle vous plaît ? Laissez un avis"
 
-#: includes/meta-boxes.php:70
+#: includes/meta-boxes.php:71
 msgid "Sex:"
 msgstr "Sexe :"
 
-#: includes/meta-boxes.php:82
+#: includes/meta-boxes.php:93
 msgid "Only the year is required: leave the month or the day empty when you do not know them."
 msgstr "Seule l’année est nécessaire : laissez le mois ou le jour vides si vous ne les connaissez pas."
 
-#: includes/meta-boxes.php:91
+#: includes/meta-boxes.php:102
 msgid "Not specified"
 msgstr "Non précisé"
 
-#: includes/meta-boxes.php:92
+#: includes/meta-boxes.php:103
 msgid "Female"
 msgstr "Féminin"
 
-#: includes/meta-boxes.php:93
+#: includes/meta-boxes.php:104
 msgid "Male"
 msgstr "Masculin"
 
-#: includes/meta-boxes.php:94
+#: includes/meta-boxes.php:105
 msgid "Other"
 msgstr "Autre"
 
-#: includes/meta-boxes.php:121
+#: includes/meta-boxes.php:132
 msgid "Year"
 msgstr "Année"
 
-#: includes/meta-boxes.php:122
+#: includes/meta-boxes.php:133
 msgid "Month"
 msgstr "Mois"
 
-#: includes/meta-boxes.php:123
+#: includes/meta-boxes.php:134
 msgid "— Month —"
 msgstr "— Mois —"
 
-#: includes/meta-boxes.php:128
+#: includes/meta-boxes.php:139
 msgid "Day"
 msgstr "Jour"
 
-#: includes/meta-boxes.php:129
+#: includes/meta-boxes.php:140
 msgid "approximate"
 msgstr "environ"
 
 #. translators: %s: an approximate date, e.g. "circa 1900".
-#: assets/js/genealogy-tree.js:310
+#: assets/js/genealogy-tree.js:314
 #, js-format
 msgid "circa %s"
 msgstr "vers %s"
 
-#: assets/js/genealogy-tree.js:322
+#: assets/js/genealogy-tree.js:326
 msgctxt "male"
 msgid "Born: —"
 msgstr "Né : —"
 
-#: assets/js/genealogy-tree.js:323
+#: assets/js/genealogy-tree.js:327
 msgctxt "female"
 msgid "Born: —"
 msgstr "Née : —"
 
-#: assets/js/genealogy-tree.js:333
+#: assets/js/genealogy-tree.js:337
 msgctxt "kinship, male"
 msgid "Dad"
 msgstr "Papa"
 
-#: assets/js/genealogy-tree.js:333
+#: assets/js/genealogy-tree.js:337
 msgctxt "kinship, female"
 msgid "Mom"
 msgstr "Maman"
 
-#: assets/js/genealogy-tree.js:334
+#: assets/js/genealogy-tree.js:338
 msgctxt "kinship, male"
 msgid "Grandpa"
 msgstr "Papi"
 
-#: assets/js/genealogy-tree.js:334
+#: assets/js/genealogy-tree.js:338
 msgctxt "kinship, female"
 msgid "Grandma"
 msgstr "Mamie"
 
-#: assets/js/genealogy-tree.js:335
+#: assets/js/genealogy-tree.js:339
 msgctxt "kinship, male"
 msgid "Great-grandfather"
 msgstr "Arrière-grand-père"
 
-#: assets/js/genealogy-tree.js:335
+#: assets/js/genealogy-tree.js:339
 msgctxt "kinship, female"
 msgid "Great-grandmother"
 msgstr "Arrière-grand-mère"
 
-#: assets/js/genealogy-tree.js:336
+#: assets/js/genealogy-tree.js:340
 msgctxt "kinship, male"
 msgid "Son"
 msgstr "Fils"
 
-#: assets/js/genealogy-tree.js:336
+#: assets/js/genealogy-tree.js:340
 msgctxt "kinship, female"
 msgid "Daughter"
 msgstr "Fille"
 
-#: assets/js/genealogy-tree.js:337
+#: assets/js/genealogy-tree.js:341
 msgctxt "kinship, male"
 msgid "Grandson"
 msgstr "Petit-fils"
 
-#: assets/js/genealogy-tree.js:337
+#: assets/js/genealogy-tree.js:341
 msgctxt "kinship, female"
 msgid "Granddaughter"
 msgstr "Petite-fille"
 
-#: assets/js/genealogy-tree.js:338
+#: assets/js/genealogy-tree.js:342
 msgctxt "kinship, male"
 msgid "Great-grandson"
 msgstr "Arrière-petit-fils"
 
-#: assets/js/genealogy-tree.js:338
+#: assets/js/genealogy-tree.js:342
 msgctxt "kinship, female"
 msgid "Great-granddaughter"
 msgstr "Arrière-petite-fille"
 
-#: assets/js/genealogy-tree.js:339
+#: assets/js/genealogy-tree.js:343
 msgctxt "kinship, male"
 msgid "Brother"
 msgstr "Frère"
 
-#: assets/js/genealogy-tree.js:339
+#: assets/js/genealogy-tree.js:343
 msgctxt "kinship, female"
 msgid "Sister"
 msgstr "Sœur"
 
-#: assets/js/genealogy-tree.js:340
+#: assets/js/genealogy-tree.js:344
 msgctxt "kinship, male"
 msgid "Uncle"
 msgstr "Tonton"
 
-#: assets/js/genealogy-tree.js:340
+#: assets/js/genealogy-tree.js:344
 msgctxt "kinship, female"
 msgid "Aunt"
 msgstr "Tata"
 
-#: assets/js/genealogy-tree.js:341
+#: assets/js/genealogy-tree.js:345
 msgctxt "kinship, male"
 msgid "Great-uncle"
 msgstr "Grand-oncle"
 
-#: assets/js/genealogy-tree.js:341
+#: assets/js/genealogy-tree.js:345
 msgctxt "kinship, female"
 msgid "Great-aunt"
 msgstr "Grand-tante"
 
-#: assets/js/genealogy-tree.js:342
+#: assets/js/genealogy-tree.js:346
 msgctxt "kinship, male"
 msgid "Nephew"
 msgstr "Neveu"
 
-#: assets/js/genealogy-tree.js:342
+#: assets/js/genealogy-tree.js:346
 msgctxt "kinship, female"
 msgid "Niece"
 msgstr "Nièce"
 
-#: assets/js/genealogy-tree.js:343
+#: assets/js/genealogy-tree.js:347
 msgctxt "kinship, male"
 msgid "Grandnephew"
 msgstr "Petit-neveu"
 
-#: assets/js/genealogy-tree.js:343
+#: assets/js/genealogy-tree.js:347
 msgctxt "kinship, female"
 msgid "Grandniece"
 msgstr "Petite-nièce"
 
-#: assets/js/genealogy-tree.js:344
+#: assets/js/genealogy-tree.js:348
 msgctxt "kinship, male"
 msgid "Cousin"
 msgstr "Cousin"
 
-#: assets/js/genealogy-tree.js:344
+#: assets/js/genealogy-tree.js:348
 msgctxt "kinship, female"
 msgid "Cousin"
 msgstr "Cousine"
 
-#: assets/js/genealogy-tree.js:345
+#: assets/js/genealogy-tree.js:349
 msgctxt "kinship, male"
 msgid "Second cousin"
 msgstr "Petit-cousin"
 
-#: assets/js/genealogy-tree.js:345
+#: assets/js/genealogy-tree.js:349
 msgctxt "kinship, female"
 msgid "Second cousin"
 msgstr "Petite-cousine"
 
-#: assets/js/genealogy-tree.js:346
+#: assets/js/genealogy-tree.js:350
 msgctxt "kinship, male"
 msgid "Husband"
 msgstr "Conjoint"
 
-#: assets/js/genealogy-tree.js:346
+#: assets/js/genealogy-tree.js:350
 msgctxt "kinship, female"
 msgid "Wife"
 msgstr "Conjointe"
 
-#: assets/js/genealogy-tree.js:347
+#: assets/js/genealogy-tree.js:351
 msgctxt "kinship, male"
 msgid "Stepfather"
 msgstr "Beau-père"
 
-#: assets/js/genealogy-tree.js:347
+#: assets/js/genealogy-tree.js:351
 msgctxt "kinship, female"
 msgid "Stepmother"
 msgstr "Belle-mère"
 
-#: assets/js/genealogy-tree.js:348
+#: assets/js/genealogy-tree.js:352
 msgctxt "kinship, male"
 msgid "Stepson"
 msgstr "Beau-fils"
 
-#: assets/js/genealogy-tree.js:348
+#: assets/js/genealogy-tree.js:352
 msgctxt "kinship, female"
 msgid "Stepdaughter"
 msgstr "Belle-fille"
 
-#: assets/js/genealogy-tree.js:349
+#: assets/js/genealogy-tree.js:353
 msgctxt "kinship, male"
 msgid "Father-in-law"
 msgstr "Beau-père"
 
-#: assets/js/genealogy-tree.js:349
+#: assets/js/genealogy-tree.js:353
 msgctxt "kinship, female"
 msgid "Mother-in-law"
 msgstr "Belle-mère"
 
-#: assets/js/genealogy-tree.js:350
+#: assets/js/genealogy-tree.js:354
 msgctxt "kinship, male"
 msgid "Son-in-law"
 msgstr "Gendre"
 
-#: assets/js/genealogy-tree.js:350
+#: assets/js/genealogy-tree.js:354
 msgctxt "kinship, female"
 msgid "Daughter-in-law"
 msgstr "Belle-fille"
 
-#: assets/js/genealogy-tree.js:351
+#: assets/js/genealogy-tree.js:356
 msgctxt "kinship, male"
 msgid "Brother-in-law"
 msgstr "Beau-frère"
 
-#: assets/js/genealogy-tree.js:351
+#: assets/js/genealogy-tree.js:356
 msgctxt "kinship, female"
 msgid "Sister-in-law"
 msgstr "Belle-sœur"
 
-#: assets/js/genealogy-tree.js:1227
-#: assets/js/genealogy-tree.js:1319
+#: assets/js/genealogy-tree.js:1332
+#: assets/js/genealogy-tree.js:1426
 msgid "Unknown"
 msgstr "Inconnu"
 
-#: assets/js/genealogy-tree.js:1330
+#: assets/js/genealogy-tree.js:1439
 msgid "Biography"
 msgstr "Biographie"
 
-#: includes/meta-boxes.php:76
+#: includes/meta-boxes.php:77
 msgid "Optional. Used to write “Born” correctly and to show the family relationship (“Aunt”, “Grandpa”…) on the cards; without it, no relationship is shown."
 msgstr "Facultatif. Sert à écrire correctement « Né » et à afficher le lien de parenté (« Tata », « Papi »…) sur les cartes ; sans cette information, aucun lien n’est affiché."
 
 #: includes/frontend.php:68
-#: assets/js/genealogy-tree.js:1407
+#: assets/js/genealogy-tree.js:1516
 msgid "Full screen"
 msgstr "Plein écran"
 
-#: assets/js/genealogy-tree.js:1407
+#: assets/js/genealogy-tree.js:1516
 msgid "Exit full screen"
 msgstr "Quitter le plein écran"
+
+#: includes/meta-boxes.php:80
+msgid "Friend of:"
+msgstr "Ami·e de :"
+
+#: includes/meta-boxes.php:87
+msgid "For a friend of the family: the person they are attached to in the tree. Leave empty for family members."
+msgstr "Pour un ami de la famille : la personne à laquelle il est rattaché dans l’arbre. Laisser vide pour les membres de la famille."
+
+#: assets/js/genealogy-tree.js:227
+msgid "Friends of the family"
+msgstr "Amis de la famille"
+
+#: assets/js/genealogy-tree.js:355
+msgctxt "kinship, male"
+msgid "Friend"
+msgstr "Ami"
+
+#: assets/js/genealogy-tree.js:355
+msgctxt "kinship, female"
+msgid "Friend"
+msgstr "Amie"
+
+#: assets/js/genealogy-tree.js:1437
+msgid "Friend of"
+msgstr "Amitié avec"
+
+#: assets/js/genealogy-tree.js:1438
+msgid "Friends"
+msgstr "Amis"

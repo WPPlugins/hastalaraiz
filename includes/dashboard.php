@@ -73,7 +73,7 @@ function hlraiz_dashboard_stats() {
         $stats['photo']  += $has_photo ? 1 : 0;
         $stats['birth']  += $has_birth ? 1 : 0;
         $stats['linked'] += get_post_meta( $p->ID, HLRAIZ_USER_META, true ) ? 1 : 0;
-        if ( $stats['people'] > 1 && ! isset( $in_union[ $p->ID ] ) ) {
+        if ( $stats['people'] > 1 && ! isset( $in_union[ $p->ID ] ) && ! get_post_meta( $p->ID, '_hlraiz_friend_of', true ) ) {
             $stats['isolated'][] = $p;
         }
         if ( ! $has_birth ) {

@@ -61,6 +61,7 @@ function hlraiz_get_genealogy_data() {
             'photo_large' => (string) get_the_post_thumbnail_url( $p->ID, 'large' ),
             'bio'        => wpautop( wp_kses_post( $p->post_content ) ),
             'permalink'  => get_permalink( $p->ID ),
+            'friend_of'  => (int) get_post_meta( $p->ID, '_hlraiz_friend_of', true ),
         );
     }
 
@@ -167,6 +168,14 @@ function hlraiz_get_genealogy_data() {
 
     $data['families'] = $families_data;
 
+    // Liens d'amitié : identifiant de la fiche → slug de la personne à laquelle l'ami est rattaché.
+    foreach ( $data['persons'] as &$person ) {
+        $person['friend_of'] = ( $person['friend_of'] && isset( $person_id_to_slug[ $person['friend_of'] ] ) )
+            ? $person_id_to_slug[ $person['friend_of'] ]
+            : '';
+    }
+    unset( $person );
+
     // Fiche du membre connecté (uniquement la sienne), pour la mettre en évidence dans l'arbre.
     $data['me'] = null;
     if ( is_user_logged_in() ) {
@@ -175,6 +184,14 @@ function hlraiz_get_genealogy_data() {
             $data['me'] = $person_id_to_slug[ $me_id ];
         }
     }
+
+    /**
+     * Filtre les données de l'arbre avant envoi (par exemple pour masquer certaines informations
+     * selon le visiteur).
+     *
+     * @param array $data Personnes, familles et fiche du membre connecté.
+     */
+    $data = apply_filters( 'hlraiz_genealogy_data', $data );
 
     return rest_ensure_response( $data );
 }
