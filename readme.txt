@@ -4,7 +4,7 @@ Tags: genealogy, family tree, ancestry, family, d3
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,7 @@ It was designed for real-life families: several successive partners, children fr
 * **Detail card**: click on a person to open a full card (photo, dates, parents, partners, siblings, children, biography) over the tree, and jump from one relative to another.
 * **Whole tree at first sight**: the initial view (and the reset button) frames the entire tree.
 * **Living tree**: links grow from parents to children, and hand-drawn tendrils sprout along them, where leaves and flowers bloom and wilt. Animations are light on the CPU, limited to the visible part of the tree, and disabled when the visitor asks for reduced motion.
-* **Zoom & pan**, with a reset button.
+* **Zoom & pan**, with a reset button and a full-screen mode, handy on smartphones.
 * **PDF export** of the whole tree as a vector file, sharp at any zoom level.
 
 = Getting started in 3 steps =
@@ -92,6 +92,9 @@ Yes. The plugin is fully translatable through translate.wordpress.org, and Frenc
 
 == Changelog ==
 
+= 0.5.1 =
+* Smartphones: full-screen button, readable initial view centred on your own card, and one finger now scrolls the page (two fingers move the tree).
+
 = 0.5.0 =
 * New dashboard: getting started in 3 steps, tree overview with people to complete, help links.
 * Partial dates: year only or year and month, with an "approximate" option, displayed in the site language.
@@ -124,6 +127,9 @@ Yes. The plugin is fully translatable through translate.wordpress.org, and Frenc
 * First public alpha release.
 
 == Upgrade Notice ==
+
+= 0.5.1 =
+Better family tree on smartphones: full screen, readable initial view, page scrolling with one finger.
 
 = 0.5.0 =
 New dashboard, partial dates, optional sex field and relationship labels. Existing dates are kept as they are.

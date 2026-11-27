@@ -266,3 +266,35 @@
     .hlraiz-wash { fill-opacity: .25; }
     .hlraiz-heart { opacity: 1; }
 }
+
+/* Smartphone : cadre moins haut, pour garder la page lisible autour de l'arbre */
+@media (max-width: 640px) {
+    .hlraiz-genealogy-wrapper {
+        width: calc(100vw - 16px) !important;
+        max-width: none !important;
+        height: 70vh !important;
+        height: 70dvh !important;
+    }
+}
+
+/* Plein écran : l'arbre occupe tout l'écran (sans l'API Fullscreen, indisponible sur iPhone) */
+.hlraiz-genealogy-wrapper.hlraiz-is-fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    max-width: none !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    transform: none !important;
+    border: 0;
+    border-radius: 0;
+    z-index: 100000;
+}
+.hlraiz-genealogy-wrapper.hlraiz-is-fullscreen #hlraiz-genealogy-svg {
+    touch-action: none;
+}
+html.hlraiz-noscroll,
+html.hlraiz-noscroll body {
+    overflow: hidden;
+}

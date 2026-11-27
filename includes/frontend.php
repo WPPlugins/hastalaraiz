@@ -65,6 +65,7 @@ function hlraiz_genealogy_shortcode() {
             <button id="hlraiz-btn-zoom-in" title="<?php esc_attr_e( 'Zoom in', 'hastalaraiz' ); ?>">+</button>
             <button id="hlraiz-btn-zoom-out" title="<?php esc_attr_e( 'Zoom out', 'hastalaraiz' ); ?>">−</button>
             <button id="hlraiz-btn-zoom-reset" title="<?php esc_attr_e( 'Reset view', 'hastalaraiz' ); ?>" style="font-size: 13px;">⤢</button>
+            <button id="hlraiz-btn-fullscreen" title="<?php esc_attr_e( 'Full screen', 'hastalaraiz' ); ?>" aria-pressed="false" style="font-size: 15px;">⛶</button>
             <button id="hlraiz-btn-export-pdf" title="<?php esc_attr_e( 'Export the tree as PDF', 'hastalaraiz' ); ?>" style="font-size: 10px; font-weight: 700;">PDF</button>
             <button id="hlraiz-btn-find-me" title="<?php esc_attr_e( 'Find me in the tree', 'hastalaraiz' ); ?>" style="font-size: 9px; font-weight: 800; display: none;"><?php echo esc_html_x( 'ME', 'toolbar button: find me in the tree', 'hastalaraiz' ); ?></button>
         </div>

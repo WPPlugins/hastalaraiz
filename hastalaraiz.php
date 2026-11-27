@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HastaLaRaiz – Family Tree & Genealogy
  * Description: Interactive, compact family trees for WordPress, blended families included.
- * Version: 0.5.0
+ * Version: 0.5.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: bublboblz

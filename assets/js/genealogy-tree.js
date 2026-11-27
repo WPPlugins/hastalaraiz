@@ -62,8 +62,17 @@
                     .attr("class", "hlraiz-backdrop")
                     .attr("aria-hidden", "true");
                 const gBack = backdrop.append("g");
+                const wrapperEl = document.getElementById("hlraiz-genealogy-container");
                 const zoom = d3.zoom()
                     .scaleExtent([0.05, 3])
+                    // Au doigt, hors plein écran : un doigt fait défiler la page, deux doigts manipulent l'arbre.
+                    .filter(event => {
+                        if (event.type === "touchstart" && event.touches.length < 2
+                            && !(wrapperEl && wrapperEl.classList.contains("hlraiz-is-fullscreen"))) {
+                            return false;
+                        }
+                        return (!event.ctrlKey || event.type === "wheel") && !event.button;
+                    })
                     .on("zoom", (event) => {
                         gWorld.attr("transform", event.transform);
                         gBack.attr("transform", event.transform);
@@ -1352,7 +1361,25 @@
                         .translate((w - toolbar) / 2 - ((x0 + x1) / 2) * k, h / 2 - ((y0 + y1) / 2) * k)
                         .scale(k);
                 }
-                const initialTransform = fitTransform();
+                // Petit écran : l'arbre entier serait illisible. On cadre la carte du membre connecté
+                // (ou le haut de l'arbre) à une taille où les noms se lisent ; ⤢ montre toujours tout.
+                function readableTransform() {
+                    let rect = svg.node().getBoundingClientRect();
+                    let w = rect.width || 360, h = rect.height || 600;
+                    let fit = fitTransform();
+                    if (w >= 640 || fit.k >= 0.6) return fit;
+                    let k = 0.75, cx, cy;
+                    if (myCardPosition) {
+                        cx = myCardPosition.x + cardWidth / 2;
+                        cy = myCardPosition.y + cardHeight / 2;
+                    } else {
+                        let n = nodeGroup.node().getBBox();
+                        cx = n.x + n.width / 2;
+                        cy = n.y + h / (2 * k) - 24 / k;
+                    }
+                    return d3.zoomIdentity.translate(w / 2 - cx * k, h / 2 - cy * k).scale(k);
+                }
+                const initialTransform = readableTransform();
                 svg.call(zoom.transform, initialTransform);
 
                 // Boutons de la barre d'outils
@@ -1368,6 +1395,25 @@
                 }
                 if (btnZoomReset) {
                     btnZoomReset.onclick = () => svg.transition().duration(400).call(zoom.transform, fitTransform());
+                }
+
+                // Plein écran : l'arbre occupe tout l'écran et se manipule librement au doigt.
+                const btnFullscreen = document.getElementById("hlraiz-btn-fullscreen");
+                if (btnFullscreen && wrapperEl) {
+                    const setFullscreen = (on) => {
+                        wrapperEl.classList.toggle("hlraiz-is-fullscreen", on);
+                        document.documentElement.classList.toggle("hlraiz-noscroll", on);
+                        btnFullscreen.setAttribute("aria-pressed", on ? "true" : "false");
+                        btnFullscreen.title = on ? __('Exit full screen', 'hastalaraiz') : __('Full screen', 'hastalaraiz');
+                        requestAnimationFrame(() => svg.transition().duration(300).call(zoom.transform, readableTransform()));
+                    };
+                    btnFullscreen.onclick = () => setFullscreen(!wrapperEl.classList.contains("hlraiz-is-fullscreen"));
+                    document.addEventListener("keydown", (e) => {
+                        if (e.key === "Escape" && wrapperEl.classList.contains("hlraiz-is-fullscreen")
+                            && !overlayEl.classList.contains("is-open")) {
+                            setFullscreen(false);
+                        }
+                    });
                 }
 
                 // « Me trouver » : centre l'arbre sur la carte du membre connecté
