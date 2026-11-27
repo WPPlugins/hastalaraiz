@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HastaLaRaiz – Family Tree & Genealogy
  * Description: Extension WordPress open source pour gérer des arbres généalogiques interactifs et familles recomposées.
- * Version: 0.2.0
+ * Version: 0.3.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: bublboblz

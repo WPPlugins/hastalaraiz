@@ -2,9 +2,9 @@
 Contributors: bublboblz
 Tags: genealogy, family tree, ancestry, family, d3
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,8 @@ It was designed for real-life families: several successive partners, children fr
 * **Compact layout**: siblings cascade diagonally by birth order (eldest highest and leftmost), so wide families take far less horizontal space. When no birth date is known, alphabetical order is used.
 * **Colour-coded generations** with a legend.
 * **Detail card**: click on a person to open a full card (photo, dates, parents, partners, siblings, children, biography) over the tree, and jump from one relative to another.
+* **Whole tree at first sight**: the initial view (and the reset button) frames the entire tree.
+* **Living tree**: links grow from parents to children, and hand-drawn tendrils sprout along them, where leaves and flowers bloom and wilt. Animations are light on the CPU, limited to the visible part of the tree, and disabled when the visitor asks for reduced motion.
 * **Zoom & pan**, with a reset button.
 * **PDF export** of the whole tree as a vector file, sharp at any zoom level.
 
@@ -85,6 +87,13 @@ The interface is currently in French only. Translations will be possible through
 
 == Changelog ==
 
+= 0.3.0 =
+* The initial view (and the reset button) now frames the whole tree.
+* Living tree: links grow from parents to children on load, and line-drawn tendrils sprout along them, where leaves and flowers bloom, then wilt and grow back later.
+* Discreet flowery background that follows zoom and pan.
+* Animations stay light: only a few at a time, only in the visible part of the tree, paused in background tabs, and disabled when reduced motion is requested.
+* The "C'est toi !" halo no longer pulses.
+
 = 0.2.0 =
 * All internal names now use the unique "hlraiz" prefix (post types, meta keys, options, shortcode `[hlraiz_genealogy_tree]`, REST namespace `hlraiz/v1`). Existing data is migrated automatically.
 * Visibility setting: the tree, its data and the person pages can be reserved for logged-in members.
@@ -100,6 +109,9 @@ The interface is currently in French only. Translations will be possible through
 * First public alpha release.
 
 == Upgrade Notice ==
+
+= 0.3.0 =
+The whole tree is shown at first sight, with growing links and hand-drawn flowers.
 
 = 0.2.0 =
 Internal names switched to the "hlraiz" prefix; existing data and the shortcode are migrated automatically on update.

@@ -211,13 +211,57 @@
     font-size: 11px;
     font-weight: 800;
 }
-.hlraiz-is-me .hlraiz-me-halo {
-    animation: hlraiz-me-pulse 2.4s ease-in-out infinite;
+
+/* ==========================================================================
+   Arbre vivant : fond fleuri discret, arabesques au trait le long des liens
+   ========================================================================== */
+
+/* L'arbre passe au-dessus du calque d'arrière-plan, sur sa propre couche graphique :
+   les animations du calque ne le font jamais redessiner. */
+#hlraiz-genealogy-svg {
+    position: relative;
+    background: transparent;
+    will-change: transform;
 }
-@keyframes hlraiz-me-pulse {
-    0%, 100% { fill-opacity: .55; }
-    50%      { fill-opacity: .2; }
+
+/* Calque d'arrière-plan : papier crème légèrement doré, semé de petites fleurs pâles.
+   Le script recale le semis sur le zoom et les déplacements (background-position / size). */
+.hlraiz-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-color: #fffdf7;
+    background-image:
+        radial-gradient(ellipse at 15% 10%, rgba(249, 215, 126, .14), transparent 55%),
+        radial-gradient(ellipse at 85% 90%, rgba(246, 184, 200, .14), transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg opacity='.16'%3E%3Cg transform='translate(34 40)' fill='%23f6b8c8'%3E%3Ccircle cx='0' cy='-5' r='4'/%3E%3Ccircle cx='4.8' cy='-1.5' r='4'/%3E%3Ccircle cx='3' cy='4' r='4'/%3E%3Ccircle cx='-3' cy='4' r='4'/%3E%3Ccircle cx='-4.8' cy='-1.5' r='4'/%3E%3Ccircle r='2.4' fill='%23f2b134'/%3E%3C/g%3E%3Cg transform='translate(150 120) scale(.8)' fill='%23b9d3f0'%3E%3Ccircle cx='0' cy='-5' r='4'/%3E%3Ccircle cx='4.8' cy='-1.5' r='4'/%3E%3Ccircle cx='3' cy='4' r='4'/%3E%3Ccircle cx='-3' cy='4' r='4'/%3E%3Ccircle cx='-4.8' cy='-1.5' r='4'/%3E%3Ccircle r='2.4' fill='%23f9d77e'/%3E%3C/g%3E%3Cg transform='translate(90 185) scale(.7)' fill='%23f9d77e'%3E%3Ccircle cx='0' cy='-5' r='4'/%3E%3Ccircle cx='4.8' cy='-1.5' r='4'/%3E%3Ccircle cx='3' cy='4' r='4'/%3E%3Ccircle cx='-3' cy='4' r='4'/%3E%3Ccircle cx='-4.8' cy='-1.5' r='4'/%3E%3Ccircle r='2.4' fill='%23ffffff'/%3E%3C/g%3E%3Cpath d='M180 30 c4 -6 12 -7 17 0 c-5 7 -13 6 -17 0z' fill='%237fb069'/%3E%3Cpath d='M60 110 c4 -6 12 -7 17 0 c-5 7 -13 6 -17 0z' fill='%2393c47d' transform='rotate(-30 68 110)'/%3E%3Cpath d='M200 200 c4 -6 12 -7 17 0 c-5 7 -13 6 -17 0z' fill='%23a3c585' transform='rotate(40 208 200)'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, auto, 220px 220px;
+    background-repeat: no-repeat, no-repeat, repeat;
 }
+
+/* Arabesques au trait le long des liens. Au repos, tout est caché (trait non tracé) ;
+   le script fait pousser chaque tige une fois pour toutes (classe is-grown), puis y fait
+   éclore et faner feuilles et fleurs, à 12 images/s. */
+.hlraiz-sprouts { pointer-events: none; }
+.hlraiz-arabesque path {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+}
+.hlraiz-stem {
+    fill: none;
+    stroke-opacity: .7;
+}
+.hlraiz-vein,
+.hlraiz-pedicel { fill: none; }
+.hlraiz-arabesque.is-grown .hlraiz-stem { stroke-dashoffset: 0; }
+
+/* Mouvement réduit demandé par le système : tiges, feuilles et fleurs dessinées une fois pour toutes */
 @media (prefers-reduced-motion: reduce) {
-    .hlraiz-is-me .hlraiz-me-halo { animation: none; }
+    .hlraiz-arabesque path { stroke-dashoffset: 0; }
+    .hlraiz-wash { fill-opacity: .25; }
+    .hlraiz-heart { opacity: 1; }
 }

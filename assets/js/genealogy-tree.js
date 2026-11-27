@@ -51,9 +51,155 @@
                 svg.selectAll("*").remove();
 
                 const gWorld = svg.append("g").attr("class", "world");
+
+                // Calque d'arrière-plan, SOUS l'arbre : fond fleuri, arabesques et halo pulsant.
+                // Tout ce qui s'anime vit ici, si bien que l'arbre (cartes, dégradés, photos) n'est jamais
+                // redessiné pendant les animations — seulement lors d'un zoom ou d'un déplacement.
+                const svgEl = svg.node();
+                svgEl.parentNode.querySelectorAll(".hlraiz-backdrop").forEach(el => el.remove());
+                const backdrop = d3.select(svgEl.parentNode).insert("svg", "#hlraiz-genealogy-svg")
+                    .attr("class", "hlraiz-backdrop")
+                    .attr("aria-hidden", "true");
+                const gBack = backdrop.append("g");
                 const zoom = d3.zoom()
                     .scaleExtent([0.05, 3])
-                    .on("zoom", (event) => gWorld.attr("transform", event.transform));
+                    .on("zoom", (event) => {
+                        gWorld.attr("transform", event.transform);
+                        gBack.attr("transform", event.transform);
+                        syncBackground(event.transform);
+                        scheduleArabesqueFocus(event.transform);
+                    });
+
+                // Le semis de fleurs du fond (image CSS du SVG, très peu coûteuse) suit le zoom et les
+                // déplacements : on recale sa position et sa taille sur la transformation de l'arbre.
+                const backEl = backdrop.node();
+                function syncBackground(t) {
+                    let tile = (220 * t.k).toFixed(1);
+                    backEl.style.backgroundPosition = `0 0, 0 0, ${t.x.toFixed(1)}px ${t.y.toFixed(1)}px`;
+                    backEl.style.backgroundSize = `auto, auto, ${tile}px ${tile}px`;
+                }
+
+                // Arabesques vivantes. Chaque tige se dessine à la plume une seule fois puis reste ; feuilles
+                // et fleurs (au trait, avec un léger lavis) y poussent, s'épanouissent, fanent, et repoussent
+                // plus tard. Un petit ordonnanceur ne fait vivre que trois arabesques à la fois, parmi celles
+                // visibles à l'écran. Tout est piloté à 12 images/s, et rien n'est écrit quand rien ne bouge
+                // (pause d'épanouissement) : le navigateur ne redessine alors rien. Arrêt si l'onglet est caché.
+                const MAX_DRAWING = 3;
+                let visibleArabesques = [];
+                let drawingCount = 0;
+                let focusTimer = null;
+                function scheduleArabesqueFocus(t) {
+                    clearTimeout(focusTimer);
+                    focusTimer = setTimeout(() => focusArabesques(t), 180);
+                }
+                function focusArabesques(t) {
+                    let rect = svgEl.getBoundingClientRect();
+                    let x0 = -t.x / t.k, y0 = -t.y / t.k;
+                    let x1 = (rect.width - t.x) / t.k, y1 = (rect.height - t.y) / t.k;
+                    visibleArabesques = [];
+                    gBack.selectAll("g.hlraiz-arabesque").each(function () {
+                        let x = +this.dataset.x, y = +this.dataset.y;
+                        if (x >= x0 && x <= x1 && y >= y0 && y <= y1) visibleArabesques.push(this);
+                    });
+                    for (let i = drawingCount; i < MAX_DRAWING; i++) {
+                        setTimeout(launchArabesque, 300 + i * 1200 + Math.random() * 900);
+                    }
+                }
+
+                const INK_FPS = 12;
+                let inkTimer = null;
+                const easeInOut = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+                // Programme d'un épisode : une liste d'interpolations { noeud, propriété, de, à, début, fin } (s)
+                function buildEpisode(el) {
+                    let tweens = [];
+                    let add = (node, prop, from, to, t0, t1) => node && tweens.push({ node, prop, from, to, t0, t1 });
+                    let q = sel => el.querySelector(sel);
+                    let t = 0;
+                    if (!el.classList.contains("is-grown")) {
+                        add(q(".hlraiz-stem--main"), "dash", 1, 0, 0, 2.8);
+                        add(q(".hlraiz-stem--curl"), "dash", 1, 0, 0.9, 3.2);
+                        t = 2.4;
+                    }
+                    el.querySelectorAll(".hlraiz-leaf").forEach((leaf, i) => {
+                        let s0 = t + i * 0.7;
+                        add(leaf.querySelector(".hlraiz-wash"), "dash", 1, 0, s0, s0 + 1.4);
+                        add(leaf.querySelector(".hlraiz-vein"), "dash", 1, 0, s0 + 0.9, s0 + 1.5);
+                        add(leaf.querySelector(".hlraiz-wash"), "fill", 0, 0.24, s0 + 1.2, s0 + 2.4);
+                    });
+                    add(q(".hlraiz-pedicel"), "dash", 1, 0, t + 0.8, t + 1.6);
+                    add(q(".hlraiz-flower .hlraiz-wash"), "dash", 1, 0, t + 1.4, t + 3.8);
+                    add(q(".hlraiz-flower .hlraiz-wash"), "fill", 0, 0.38, t + 3.2, t + 4.6);
+                    add(q(".hlraiz-heart"), "op", 0, 1, t + 3.6, t + 4.2);
+                    // Épanouissement, puis la floraison fane : elle pâlit et s'affaisse légèrement
+                    let wilt = t + 4.6 + 5 + Math.random() * 6;
+                    let bloom = q(".hlraiz-bloom");
+                    add(bloom, "op", 1, 0, wilt, wilt + 2.6);
+                    add(bloom, "sag", 0, 2.5, wilt, wilt + 2.6);
+                    return { tweens, end: wilt + 2.6 };
+                }
+                function writeTween(tw, v) {
+                    let str = v.toFixed(3);
+                    if (tw.node["_" + tw.prop] === str) return; // rien n'a bougé : on n'écrit pas
+                    tw.node["_" + tw.prop] = str;
+                    if (tw.prop === "dash") tw.node.style.strokeDashoffset = str;
+                    else if (tw.prop === "fill") tw.node.setAttribute("fill-opacity", str);
+                    else if (tw.prop === "op") tw.node.setAttribute("opacity", str);
+                    else if (tw.prop === "sag") tw.node.setAttribute("transform", `translate(0, ${str})`);
+                }
+                function endEpisode(el) {
+                    // La tige reste dessinée (classe is-grown) ; la floraison est remise à zéro, invisible
+                    el.classList.add("is-grown");
+                    el.querySelectorAll("path, circle, g").forEach(n => {
+                        n.style.strokeDashoffset = "";
+                        ["_dash", "_fill", "_op", "_sag"].forEach(k => { n[k] = null; });
+                    });
+                    el.querySelectorAll(".hlraiz-wash").forEach(n => n.setAttribute("fill-opacity", 0));
+                    el.querySelectorAll(".hlraiz-heart").forEach(n => n.setAttribute("opacity", 0));
+                    let bloom = el.querySelector(".hlraiz-bloom");
+                    if (bloom) { bloom.removeAttribute("opacity"); bloom.removeAttribute("transform"); }
+                    el.classList.remove("is-drawing");
+                }
+                function inkTick() {
+                    let now = performance.now();
+                    gBack.selectAll("g.hlraiz-arabesque.is-drawing").each(function () {
+                        let el = this, elapsed = (now - el._inkStart) / 1000;
+                        el._episode.tweens.forEach(tw => {
+                            if (elapsed < tw.t0 && tw.node["_" + tw.prop] == null) return;
+                            let p = Math.max(0, Math.min(1, (elapsed - tw.t0) / (tw.t1 - tw.t0)));
+                            writeTween(tw, tw.from + (tw.to - tw.from) * easeInOut(p));
+                        });
+                        if (elapsed >= el._episode.end) {
+                            endEpisode(el);
+                            drawingCount--;
+                            setTimeout(launchArabesque, 1500 + Math.random() * 3500);
+                        }
+                    });
+                    if (drawingCount > 0 && !document.hidden) {
+                        inkTimer = setTimeout(inkTick, 1000 / INK_FPS);
+                    } else {
+                        inkTimer = null;
+                    }
+                }
+                function launchArabesque() {
+                    if (reduceMotion || document.hidden || drawingCount >= MAX_DRAWING) return;
+                    let idle = visibleArabesques.filter(el => !el.classList.contains("is-drawing"));
+                    if (!idle.length) return;
+                    // Priorité aux tiges pas encore dessinées, pour que l'arbre se garnisse vite
+                    let fresh = idle.filter(el => !el.classList.contains("is-grown"));
+                    let pool = fresh.length && Math.random() < 0.7 ? fresh : idle;
+                    let el = pool[Math.floor(Math.random() * pool.length)];
+                    drawingCount++;
+                    el._inkStart = performance.now();
+                    el._episode = buildEpisode(el);
+                    el.classList.add("is-drawing");
+                    if (!inkTimer) inkTick();
+                }
+                document.addEventListener("visibilitychange", () => {
+                    if (document.hidden) return;
+                    if (drawingCount > 0 && !inkTimer) inkTick();
+                    scheduleArabesqueFocus(d3.zoomTransform(svgEl));
+                });
 
                 svg.call(zoom);
 
@@ -72,6 +218,7 @@
                 }
 
                 const defs = svg.append("defs");
+
                 const cardWidth = 135;
                 const cardHeight = 52;
                 const avatarSize = 36;
@@ -454,7 +601,126 @@
 
                 let myCardPosition = null; // position (coordonnées de l'arbre) de la carte du membre connecté
                 const linkGroup = gWorld.append("g").attr("class", "links");
+                const sproutGroup = gBack.append("g").attr("class", "hlraiz-sprouts");
                 const nodeGroup = gWorld.append("g").attr("class", "nodes");
+
+                const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+                // Arabesque dessinée « à la plume » : une tige qui s'enroule en volute (courbure croissante),
+                // parfois accompagnée d'une petite vrille qui part dans l'autre sens. Points en repère local
+                // (départ en 0,0, cap vers +x).
+                function arabesquePoints(length, side, kMax, startHeading = 0, x = 0, y = 0) {
+                    let pts = [[x, y]], h = startHeading, ds = 1.2;
+                    for (let s = 0; s < length; s += ds) {
+                        let t = s / length;
+                        h += side * (0.004 + Math.pow(t, 3) * kMax) * ds;
+                        x += Math.cos(h) * ds;
+                        y += Math.sin(h) * ds;
+                        pts.push([x, y]);
+                    }
+                    return pts;
+                }
+                const toPath = pts => "M" + pts.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L");
+
+                // Feuille au trait (repère local : attache en 0,0, pointe vers +x) : contour en amande + nervure
+                function leafPaths(L) {
+                    let w = L * 0.42;
+                    return {
+                        outline: `M0 0 C${(L * .25).toFixed(1)} ${(-w).toFixed(1)} ${(L * .75).toFixed(1)} ${(-w).toFixed(1)} ${L.toFixed(1)} 0 `
+                            + `C${(L * .75).toFixed(1)} ${w.toFixed(1)} ${(L * .25).toFixed(1)} ${w.toFixed(1)} 0 0`,
+                        vein: `M${(L * .12).toFixed(1)} 0 L${(L * .8).toFixed(1)} 0`
+                    };
+                }
+                // Fleur au trait : cinq pétales en boucles, tracés d'un seul geste, l'un après l'autre
+                function flowerPath(P, rot) {
+                    let pt = (a, r) => `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`;
+                    let d = "";
+                    for (let i = 0; i < 5; i++) {
+                        let a = rot + i * Math.PI * 2 / 5;
+                        d += `M0 0 C${pt(a - 0.55, P * 0.6)} ${pt(a - 0.32, P)} ${pt(a, P)} C${pt(a + 0.32, P)} ${pt(a + 0.55, P * 0.6)} 0 0 `;
+                    }
+                    return d;
+                }
+                const flowerInks = [
+                    { stroke: "#d27a95", fill: "#f6b8c8" }, // rose
+                    { stroke: "#c9962e", fill: "#f9d77e" }, // bouton d'or
+                    { stroke: "#6f93c6", fill: "#b9d3f0" }, // bleuet
+                    { stroke: "#9a7cc4", fill: "#d7c6f0" }, // lavande
+                    { stroke: "#d98a5f", fill: "#fbd3b8" }  // pêche
+                ];
+
+                // Une arabesque sur la plupart des liens : tige en volute (+ vrille), deux ou trois feuilles
+                // et une fleur, toutes cachées au départ ; l'ordonnanceur les fait pousser.
+                function growArabesques(pathNode, rand, depth, color) {
+                    let total = pathNode.getTotalLength();
+                    if (total < 120 || rand() > 0.85) return;
+                    let count = total > 420 && rand() < 0.4 ? 2 : 1;
+                    for (let i = 0; i < count; i++) {
+                        let at = total * (count === 1 ? 0.3 + rand() * 0.4 : 0.2 + i * 0.45 + rand() * 0.15);
+                        let p = pathNode.getPointAtLength(at);
+                        let q = pathNode.getPointAtLength(Math.min(total, at + 1));
+                        let angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+                        let side = rand() < 0.5 ? -1 : 1;
+                        let len = 55 + rand() * 45;
+                        let main = arabesquePoints(len, side, 0.32 + rand() * 0.12);
+                        let g = sproutGroup.append("g")
+                            .attr("class", "hlraiz-arabesque")
+                            .attr("data-x", p.x.toFixed(0))
+                            .attr("data-y", p.y.toFixed(0))
+                            .attr("transform", `translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)}) rotate(${(angle + side * (28 + rand() * 22)).toFixed(0)})`);
+                        let stem = (d, cls, width) => g.append("path")
+                            .attr("class", `hlraiz-stem ${cls}`)
+                            .attr("d", d)
+                            .attr("pathLength", 1)
+                            .attr("stroke", color)
+                            .attr("stroke-width", width);
+                        stem(toPath(main), "hlraiz-stem--main", 1.4);
+                        // Petite vrille secondaire, partie du milieu de la tige, enroulée dans l'autre sens
+                        if (rand() < 0.7) {
+                            let k = Math.floor(main.length * (0.35 + rand() * 0.2));
+                            let [x0, y0] = main[k], [x1, y1] = main[k + 1];
+                            let heading = Math.atan2(y1 - y0, x1 - x0) - side * 0.9;
+                            stem(toPath(arabesquePoints(len * (0.32 + rand() * 0.15), -side, 0.6, heading, x0, y0)), "hlraiz-stem--curl", 1.1);
+                        }
+
+                        // Floraison : cachée au repos, elle pousse, s'épanouit puis fane
+                        let bloom = g.append("g").attr("class", "hlraiz-bloom");
+                        let tangentAt = f => {
+                            let k = Math.min(main.length - 2, Math.floor(main.length * f));
+                            let [ax, ay] = main[k], [bx, by] = main[k + 1];
+                            return { x: ax, y: ay, deg: Math.atan2(by - ay, bx - ax) * 180 / Math.PI };
+                        };
+                        let leafCount = 2 + (rand() < 0.35 ? 1 : 0);
+                        for (let l = 0; l < leafCount; l++) {
+                            let lAt = tangentAt(0.2 + l * 0.22 + rand() * 0.06);
+                            let leafSide = l % 2 === 0 ? -side : side;
+                            let L = 9 + rand() * 4;
+                            let lp = leafPaths(L);
+                            let leaf = bloom.append("g")
+                                .attr("class", "hlraiz-leaf")
+                                .attr("transform", `translate(${lAt.x.toFixed(1)}, ${lAt.y.toFixed(1)}) rotate(${(lAt.deg + leafSide * (40 + rand() * 20)).toFixed(0)})`);
+                            leaf.append("path").attr("class", "hlraiz-wash").attr("d", lp.outline).attr("pathLength", 1)
+                                .attr("stroke", "#5f8f4e").attr("stroke-width", 0.9)
+                                .attr("fill", "#a3c585").attr("fill-opacity", 0);
+                            leaf.append("path").attr("class", "hlraiz-vein").attr("d", lp.vein).attr("pathLength", 1)
+                                .attr("stroke", "#5f8f4e").attr("stroke-width", 0.6);
+                        }
+                        let fAt = tangentAt(0.68 + rand() * 0.08);
+                        let ink = flowerInks[Math.floor(rand() * flowerInks.length)];
+                        let P = 6 + rand() * 2.2;
+                        let flower = bloom.append("g")
+                            .attr("transform", `translate(${fAt.x.toFixed(1)}, ${fAt.y.toFixed(1)}) rotate(${(fAt.deg - side * (65 + rand() * 20)).toFixed(0)})`);
+                        flower.append("path").attr("class", "hlraiz-pedicel").attr("d", "M0 0 Q4 -1.6 8 0").attr("pathLength", 1)
+                            .attr("stroke", "#5f8f4e").attr("stroke-width", 0.9);
+                        let head = flower.append("g").attr("class", "hlraiz-flower")
+                            .attr("transform", `translate(${(8 + P * 0.35).toFixed(1)}, 0)`);
+                        head.append("path").attr("class", "hlraiz-wash").attr("d", flowerPath(P, rand() * Math.PI)).attr("pathLength", 1)
+                            .attr("stroke", ink.stroke).attr("stroke-width", 0.8)
+                            .attr("fill", ink.fill).attr("fill-opacity", 0);
+                        head.append("circle").attr("class", "hlraiz-heart").attr("r", 1.5)
+                            .attr("fill", "#e9a23b").attr("opacity", 0);
+                    }
+                }
 
                 // Tracé des liaisons courbes de Bézier fluides
                 allLinks.forEach((link, linkIdx) => {
@@ -543,7 +809,7 @@
                     }
                     let curvePath = d3.line().curve(d3.curveBasis)(points);
 
-                    linkGroup.append("path")
+                    let linkPath = linkGroup.append("path")
                         .attr("class", "hlraiz-tree-link")
                         .attr("d", curvePath)
                         .attr("fill", "none")
@@ -551,6 +817,21 @@
                         .attr("stroke-width", (2 + rand() * 0.8).toFixed(2))
                         .attr("stroke-linecap", "round")
                         .attr("stroke-opacity", 0.85);
+
+                    // Le lien « pousse » du parent vers l'enfant, génération après génération
+                    let linkLength = linkPath.node().getTotalLength();
+                    if (!reduceMotion) {
+                        linkPath
+                            .attr("stroke-dasharray", `${linkLength} ${linkLength}`)
+                            .attr("stroke-dashoffset", linkLength)
+                            .transition()
+                            .delay(200 + (source.depth || 0) * 350)
+                            .duration(900 + Math.min(900, linkLength))
+                            .ease(d3.easeCubicOut)
+                            .attr("stroke-dashoffset", 0)
+                            .on("end", function () { d3.select(this).attr("stroke-dasharray", null).attr("stroke-dashoffset", null); });
+                    }
+                    growArabesques(linkPath.node(), rand, source.depth || 0, tgtTheme.accent);
                 });
 
                 // Tracé des cartes individuelles et des jonctions de couple
@@ -632,6 +913,7 @@
                     if (isMe) {
                         card.classed("hlraiz-is-me", true);
                         if (!myCardPosition) myCardPosition = { x: originX + x, y: originY + y };
+                        // Contour fixe dans l'arbre ; le remplissage pulsant est sur le calque d'arrière-plan
                         card.append("rect")
                             .attr("class", "hlraiz-me-halo")
                             .attr("x", -6)
@@ -639,10 +921,18 @@
                             .attr("width", cardWidth + 12)
                             .attr("height", cardHeight + 12)
                             .attr("rx", 13)
-                            .attr("fill", "#fde68a")
-                            .attr("fill-opacity", 0.55)
+                            .attr("fill", "none")
                             .attr("stroke", "#f59e0b")
                             .attr("stroke-width", 2.5);
+                        gBack.append("rect")
+                            .attr("class", "hlraiz-me-glow")
+                            .attr("x", originX + x - 6)
+                            .attr("y", originY + y - 6)
+                            .attr("width", cardWidth + 12)
+                            .attr("height", cardHeight + 12)
+                            .attr("rx", 13)
+                            .attr("fill", "#fde68a")
+                            .attr("fill-opacity", 0.55);
                     }
 
                     // Tooltip natif SVG
@@ -883,11 +1173,22 @@
                     if (event.key === "Escape" && overlayEl.classList.contains("is-open")) closePersonDetail();
                 });
 
-                // Centrage et zoom automatique au chargement
-                let containerRect = svg.node().getBoundingClientRect();
-                let containerWidth = containerRect.width || 900;
-                let initialX = containerWidth / 2 - (rootNode.x || 0);
-                const initialTransform = d3.zoomIdentity.translate(initialX, 50).scale(0.85);
+                // Vue initiale : l'arbre entier, centré dans le cadre (sans dépasser le zoom 0.85).
+                // Les décorations (fleurs, feuilles) sont exclues du calcul pour ne cadrer que l'arbre.
+                function fitTransform() {
+                    let rect = svg.node().getBoundingClientRect();
+                    let w = rect.width || 900, h = rect.height || 780;
+                    let b = linkGroup.node().getBBox(), n = nodeGroup.node().getBBox();
+                    let x0 = Math.min(b.x, n.x), y0 = Math.min(b.y, n.y);
+                    let x1 = Math.max(b.x + b.width, n.x + n.width), y1 = Math.max(b.y + b.height, n.y + n.height);
+                    let pad = 24, toolbar = 64; // marge, et place pour la barre d'outils à droite
+                    let k = Math.min((w - pad * 2 - toolbar) / (x1 - x0 || 1), (h - pad * 2) / (y1 - y0 || 1), 0.85);
+                    k = Math.max(k, zoom.scaleExtent()[0]);
+                    return d3.zoomIdentity
+                        .translate((w - toolbar) / 2 - ((x0 + x1) / 2) * k, h / 2 - ((y0 + y1) / 2) * k)
+                        .scale(k);
+                }
+                const initialTransform = fitTransform();
                 svg.call(zoom.transform, initialTransform);
 
                 // Boutons de la barre d'outils
@@ -902,7 +1203,7 @@
                     btnZoomOut.onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 0.8);
                 }
                 if (btnZoomReset) {
-                    btnZoomReset.onclick = () => svg.transition().duration(400).call(zoom.transform, initialTransform);
+                    btnZoomReset.onclick = () => svg.transition().duration(400).call(zoom.transform, fitTransform());
                 }
 
                 // « Me trouver » : centre l'arbre sur la carte du membre connecté
@@ -940,7 +1241,12 @@
 
                     // Copie du SVG cadrée sur l'arbre complet, indépendamment du zoom courant
                     const margin = 30;
-                    let bbox = gWorld.node().getBBox();
+                    // Cadre calculé sur les liens et les cartes, sans le fond (immense) ni les arabesques
+                    let lb = linkGroup.node().getBBox(), nb = nodeGroup.node().getBBox();
+                    let bx0 = Math.min(lb.x, nb.x), by0 = Math.min(lb.y, nb.y);
+                    let bbox = { x: bx0, y: by0,
+                        width: Math.max(lb.x + lb.width, nb.x + nb.width) - bx0,
+                        height: Math.max(lb.y + lb.height, nb.y + nb.height) - by0 };
                     let width = bbox.width + margin * 2;
                     let height = bbox.height + margin * 2;
 
@@ -950,6 +1256,16 @@
                     clone.setAttribute("viewBox", `0 0 ${width} ${height}`);
                     clone.querySelector("g.world").setAttribute("transform", `translate(${margin - bbox.x}, ${margin - bbox.y})`);
                     clone.querySelectorAll("title").forEach(t => t.remove());
+                    // Les arabesques animées n'ont pas leur place sur papier ; liens tracés en entier
+                    // Le halo pulsant vit sur le calque d'arrière-plan : on remet un remplissage fixe sur papier
+                    clone.querySelectorAll("rect.hlraiz-me-halo").forEach(r => {
+                        r.setAttribute("fill", "#fde68a");
+                        r.setAttribute("fill-opacity", "0.55");
+                    });
+                    clone.querySelectorAll("path.hlraiz-tree-link").forEach(p => {
+                        p.removeAttribute("stroke-dasharray");
+                        p.removeAttribute("stroke-dashoffset");
+                    });
 
                     // svg2pdf ne sait pas tracer un trait en dégradé : chaque lien prend la couleur
                     // médiane de son dégradé (mélange des teintes parent et enfant)
