@@ -1,18 +1,16 @@
-# Copyright (C) 2026 bublboblz
-# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: HastaLaRaiz – Family Tree & Genealogy 0.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hastalaraiz\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
-"Language: fr_FR\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-27T16:51:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: hastalaraiz\n"
 
@@ -76,71 +74,72 @@ msgstr "Chargement de l’arbre…"
 msgid "Person details"
 msgstr "Informations de l’individu"
 
-#: includes/meta-boxes.php:51
+#: includes/meta-boxes.php:50
 msgid "Photo:"
 msgstr "Photo :"
 
-#: includes/meta-boxes.php:55
+#: includes/meta-boxes.php:54
 msgid "Photo"
 msgstr "Photo"
 
-#: includes/meta-boxes.php:62
+#: includes/meta-boxes.php:61
 #: assets/js/admin-person-photo.js:20
 msgid "Change photo"
 msgstr "Changer la photo"
 
-#: includes/meta-boxes.php:62
+#: includes/meta-boxes.php:61
 #: assets/js/admin-person-photo.js:30
 msgid "Add photo"
 msgstr "Ajouter une photo"
 
-#: includes/meta-boxes.php:63
+#: includes/meta-boxes.php:62
 msgid "Remove"
 msgstr "Supprimer"
 
-#: includes/meta-boxes.php:64
+#: includes/meta-boxes.php:63
 msgid "This photo appears as a thumbnail next to the name in the family tree."
 msgstr "Cette photo apparaît en vignette à côté du nom dans l’arbre généalogique."
 
-#: includes/meta-boxes.php:71
+#: includes/meta-boxes.php:79
 msgid "Date of birth:"
 msgstr "Date de naissance :"
 
-#: includes/meta-boxes.php:75
+#: includes/meta-boxes.php:80
 msgid "Date of death:"
 msgstr "Date de décès :"
 
-#: includes/meta-boxes.php:111
+#: includes/meta-boxes.php:207
 msgid "Family members"
 msgstr "Composition de la famille"
 
-#: includes/meta-boxes.php:139
+#: includes/meta-boxes.php:235
 msgid "Parent 1:"
 msgstr "Parent 1 :"
 
-#: includes/meta-boxes.php:141
-#: includes/meta-boxes.php:153
+#: includes/meta-boxes.php:237
+#: includes/meta-boxes.php:249
 #: includes/user-link.php:256
 #: includes/user-link.php:333
 msgid "— None —"
 msgstr "— Aucun —"
 
-#: includes/meta-boxes.php:151
+#: includes/meta-boxes.php:247
 msgid "Parent 2 (optional):"
 msgstr "Parent 2 (facultatif) :"
 
-#: includes/meta-boxes.php:163
+#: includes/meta-boxes.php:259
 msgid "Children of this union:"
 msgstr "Enfants de cette union :"
 
-#: includes/meta-boxes.php:164
+#: includes/meta-boxes.php:260
 msgid "Check one or more children belonging to this family:"
 msgstr "Cochez un ou plusieurs enfants rattachés à cette famille :"
 
-#: includes/meta-boxes.php:167
+#: includes/meta-boxes.php:263
 msgid "No people found. Create some people first."
 msgstr "Aucun individu trouvé. Créez d’abord des individus."
 
+#: includes/dashboard.php:241
 #: includes/post-types.php:17
 msgid "People"
 msgstr "Individus"
@@ -149,6 +148,7 @@ msgstr "Individus"
 msgid "Person"
 msgstr "Individu"
 
+#: includes/dashboard.php:179
 #: includes/post-types.php:19
 msgid "Add person"
 msgstr "Ajouter un individu"
@@ -189,6 +189,7 @@ msgstr "Familles et unions"
 msgid "Family / Union"
 msgstr "Famille / union"
 
+#: includes/dashboard.php:190
 #: includes/post-types.php:41
 msgid "Add union"
 msgstr "Ajouter une union"
@@ -221,23 +222,23 @@ msgstr "Aucune union trouvée"
 msgid "No unions found in Trash"
 msgstr "Aucune union dans la corbeille"
 
-#: includes/post-types.php:92
+#: includes/dashboard.php:156
 msgid "HastaLaRaiz – Family tree dashboard"
 msgstr "HastaLaRaiz – Tableau de bord généalogique"
 
-#: includes/post-types.php:93
+#: includes/dashboard.php:162
 msgid "Welcome to your family tree workspace. Use the submenus to manage your people and your families."
 msgstr "Bienvenue dans votre espace généalogique. Utilisez les sous-menus pour gérer vos individus et vos familles."
 
-#: includes/post-types.php:96
+#: includes/dashboard.php:277
 msgid "Visibility"
 msgstr "Visibilité"
 
-#: includes/post-types.php:100
+#: includes/dashboard.php:280
 msgid "Public: everyone can see the tree"
 msgstr "Public : tout le monde peut voir l’arbre"
 
-#: includes/post-types.php:102
+#: includes/dashboard.php:281
 msgid "Members only: the tree, its data and the person pages require a logged-in account"
 msgstr "Réservé aux membres : l’arbre, ses données et les fiches des individus nécessitent un compte connecté"
 
@@ -321,58 +322,485 @@ msgstr "Impossible de charger les données généalogiques."
 msgid "Generation %s"
 msgstr "Génération %s"
 
-#: assets/js/genealogy-tree.js:941
-#: assets/js/genealogy-tree.js:1132
+#: assets/js/genealogy-tree.js:1078
+#: assets/js/genealogy-tree.js:1294
 #, js-format
 msgid "Born: %s"
 msgstr "Naissance : %s"
 
-#: assets/js/genealogy-tree.js:942
-#: assets/js/genealogy-tree.js:1133
+#: assets/js/genealogy-tree.js:1079
+#: assets/js/genealogy-tree.js:1295
 #, js-format
 msgid "Died: %s"
 msgstr "Décès : %s"
 
-#: assets/js/genealogy-tree.js:980
-#: assets/js/genealogy-tree.js:1150
+#: assets/js/genealogy-tree.js:1117
+#: assets/js/genealogy-tree.js:1313
 msgid "That’s you!"
 msgstr "C’est toi !"
 
 #. translators: %d: generation number (short badge).
-#: assets/js/genealogy-tree.js:1006
+#: assets/js/genealogy-tree.js:1145
 #, js-format
 msgid "G%d"
 msgstr "G%d"
 
-#: assets/js/genealogy-tree.js:1070
+#: assets/js/genealogy-tree.js:315
 msgid "Born: —"
 msgstr "Né(e) : —"
 
-#: assets/js/genealogy-tree.js:1153
+#: assets/js/genealogy-tree.js:1316
 msgid "Dates unknown"
 msgstr "Dates inconnues"
 
-#: assets/js/genealogy-tree.js:1154
+#: assets/js/genealogy-tree.js:1317
 msgid "Parents"
 msgstr "Parents"
 
-#: assets/js/genealogy-tree.js:1155
+#: assets/js/genealogy-tree.js:1318
 msgid "Partner(s)"
 msgstr "Conjoint(s)"
 
-#: assets/js/genealogy-tree.js:1156
+#: assets/js/genealogy-tree.js:1319
 msgid "Siblings"
 msgstr "Frères et sœurs"
 
-#: assets/js/genealogy-tree.js:1157
+#: assets/js/genealogy-tree.js:1320
 msgid "Children"
 msgstr "Enfants"
 
-#: assets/js/genealogy-tree.js:1159
+#: assets/js/genealogy-tree.js:1322
 msgid "View full page →"
 msgstr "Voir la page complète →"
 
-#: assets/js/genealogy-tree.js:1310
+#: assets/js/genealogy-tree.js:1473
 #, js-format
 msgid "PDF export failed: %s"
 msgstr "L’export PDF a échoué : %s"
+
+#: includes/dashboard.php:174
+msgid "Add the people"
+msgstr "Ajouter les individus"
+
+#. translators: %d: number of people already created.
+#: includes/dashboard.php:177
+#, php-format
+msgid "%d person so far."
+msgid_plural "%d people so far."
+msgstr[0] "%d individu pour l’instant."
+msgstr[1] "%d individus pour l’instant."
+
+#: includes/dashboard.php:175
+msgid "One entry per family member: a name, and optionally a photo, dates and a short biography."
+msgstr "Une fiche par membre de la famille : un nom et, si vous le souhaitez, une photo, des dates et une courte biographie."
+
+#: includes/dashboard.php:180
+msgid "See all people"
+msgstr "Voir tous les individus"
+
+#: includes/dashboard.php:185
+msgid "Link them with unions"
+msgstr "Les relier par des unions"
+
+#. translators: %d: number of unions already created.
+#: includes/dashboard.php:188
+#, php-format
+msgid "%d union so far."
+msgid_plural "%d unions so far."
+msgstr[0] "%d union pour l’instant."
+msgstr[1] "%d unions pour l’instant."
+
+#: includes/dashboard.php:186
+msgid "One union per couple (or single parent): pick the parents and tick their children. The tree is built from the unions alone."
+msgstr "Une union par couple (ou parent seul) : choisissez les parents et cochez leurs enfants. L’arbre se construit uniquement à partir des unions."
+
+#: includes/dashboard.php:191
+msgid "See all unions"
+msgstr "Voir toutes les unions"
+
+#: includes/dashboard.php:196
+msgid "Show the tree"
+msgstr "Afficher l’arbre"
+
+#: includes/dashboard.php:198
+msgid "The tree is already displayed on:"
+msgstr "L’arbre est déjà affiché sur :"
+
+#: includes/dashboard.php:198
+msgid "No page displays the tree yet."
+msgstr "Aucune page n’affiche encore l’arbre."
+
+#: includes/dashboard.php:197
+msgid "Add this shortcode to a page, for example in a Shortcode block, then publish it:"
+msgstr "Ajoutez ce code court dans une page, par exemple avec un bloc « Code court », puis publiez-la :"
+
+#: includes/dashboard.php:199
+msgid "Create a page"
+msgstr "Créer une page"
+
+#: includes/dashboard.php:168
+msgid "Getting started in 3 steps"
+msgstr "Prise en main en 3 étapes"
+
+#. translators: %d: number of other people not listed.
+#: includes/dashboard.php:106
+#, php-format
+msgid "and %d other"
+msgid_plural "and %d others"
+msgstr[0] "et %d autre"
+msgstr[1] "et %d autres"
+
+#: includes/dashboard.php:210
+msgid "Shortcode"
+msgstr "Code court"
+
+#: includes/dashboard.php:239
+msgid "Your tree at a glance"
+msgstr "Votre arbre en un coup d’œil"
+
+#: includes/dashboard.php:242
+msgid "Unions"
+msgstr "Unions"
+
+#: includes/dashboard.php:244
+msgid "with a photo"
+msgstr "avec une photo"
+
+#: includes/dashboard.php:248
+msgid "with a birth date"
+msgstr "avec une date de naissance"
+
+#: includes/dashboard.php:252
+msgid "linked accounts"
+msgstr "comptes liés"
+
+#: includes/dashboard.php:258
+msgid "Not in the tree yet:"
+msgstr "Pas encore dans l’arbre :"
+
+#: includes/dashboard.php:260
+msgid "These people belong to no union, so the tree cannot place them. Add them to a union as a parent or a child."
+msgstr "Ces individus n’appartiennent à aucune union : l’arbre ne peut pas les placer. Ajoutez-les à une union, comme parent ou comme enfant."
+
+#: includes/dashboard.php:265
+msgid "No birth date:"
+msgstr "Sans date de naissance :"
+
+#: includes/dashboard.php:267
+msgid "Siblings are ordered by birth date; without one, they are sorted alphabetically."
+msgstr "Les frères et sœurs sont classés par date de naissance ; sans date, ils sont classés par ordre alphabétique."
+
+#: includes/dashboard.php:271
+msgid "Everything looks good: every person is in the tree and has a birth date."
+msgstr "Tout est en ordre : chaque individu est dans l’arbre et a une date de naissance."
+
+#: includes/dashboard.php:289
+msgid "Good to know"
+msgstr "Bon à savoir"
+
+#: includes/dashboard.php:291
+msgid "Blended families: a person with several partners simply appears in several unions. Each union keeps its own children."
+msgstr "Familles recomposées : un individu qui a eu plusieurs conjoints apparaît simplement dans plusieurs unions. Chaque union garde ses propres enfants."
+
+#: includes/dashboard.php:292
+msgid "Siblings are shown from the eldest (top left) to the youngest."
+msgstr "Les frères et sœurs sont affichés du plus âgé (en haut à gauche) au plus jeune."
+
+#: includes/dashboard.php:293
+msgid "Visitors can click a card to open its details, zoom, and export the whole tree as a PDF."
+msgstr "Les visiteurs peuvent cliquer sur une carte pour ouvrir sa fiche, zoomer et exporter tout l’arbre en PDF."
+
+#: includes/dashboard.php:296
+msgid "Link a site account to a person (on the person, or on the user profile): that member will find their own card highlighted."
+msgstr "Liez un compte du site à un individu (sur la fiche de l’individu ou sur le profil du compte) : ce membre verra sa propre carte mise en évidence."
+
+#: includes/dashboard.php:297
+msgid "Users"
+msgstr "Comptes"
+
+#: includes/dashboard.php:300
+msgid "Only publish information about living people with their consent."
+msgstr "Ne publiez des informations sur des personnes vivantes qu’avec leur accord."
+
+#: includes/dashboard.php:305
+msgid "Help & feedback"
+msgstr "Aide et avis"
+
+#: includes/dashboard.php:307
+msgid "Plugin page and FAQ"
+msgstr "Page de l’extension et FAQ"
+
+#: includes/dashboard.php:308
+msgid "Ask a question on the support forum"
+msgstr "Poser une question sur le forum d’aide"
+
+#: includes/dashboard.php:309
+msgid "Help translate the plugin"
+msgstr "Aider à traduire l’extension"
+
+#: includes/dashboard.php:310
+msgid "Like it? Leave a review"
+msgstr "Elle vous plaît ? Laissez un avis"
+
+#: includes/meta-boxes.php:70
+msgid "Sex:"
+msgstr "Sexe :"
+
+#: includes/meta-boxes.php:82
+msgid "Only the year is required: leave the month or the day empty when you do not know them."
+msgstr "Seule l’année est nécessaire : laissez le mois ou le jour vides si vous ne les connaissez pas."
+
+#: includes/meta-boxes.php:91
+msgid "Not specified"
+msgstr "Non précisé"
+
+#: includes/meta-boxes.php:92
+msgid "Female"
+msgstr "Féminin"
+
+#: includes/meta-boxes.php:93
+msgid "Male"
+msgstr "Masculin"
+
+#: includes/meta-boxes.php:94
+msgid "Other"
+msgstr "Autre"
+
+#: includes/meta-boxes.php:121
+msgid "Year"
+msgstr "Année"
+
+#: includes/meta-boxes.php:122
+msgid "Month"
+msgstr "Mois"
+
+#: includes/meta-boxes.php:123
+msgid "— Month —"
+msgstr "— Mois —"
+
+#: includes/meta-boxes.php:128
+msgid "Day"
+msgstr "Jour"
+
+#: includes/meta-boxes.php:129
+msgid "approximate"
+msgstr "environ"
+
+#. translators: %s: an approximate date, e.g. "circa 1900".
+#: assets/js/genealogy-tree.js:301
+#, js-format
+msgid "circa %s"
+msgstr "vers %s"
+
+#: assets/js/genealogy-tree.js:313
+msgctxt "male"
+msgid "Born: —"
+msgstr "Né : —"
+
+#: assets/js/genealogy-tree.js:314
+msgctxt "female"
+msgid "Born: —"
+msgstr "Née : —"
+
+#: assets/js/genealogy-tree.js:324
+msgctxt "kinship, male"
+msgid "Dad"
+msgstr "Papa"
+
+#: assets/js/genealogy-tree.js:324
+msgctxt "kinship, female"
+msgid "Mom"
+msgstr "Maman"
+
+#: assets/js/genealogy-tree.js:325
+msgctxt "kinship, male"
+msgid "Grandpa"
+msgstr "Papi"
+
+#: assets/js/genealogy-tree.js:325
+msgctxt "kinship, female"
+msgid "Grandma"
+msgstr "Mamie"
+
+#: assets/js/genealogy-tree.js:326
+msgctxt "kinship, male"
+msgid "Great-grandfather"
+msgstr "Arrière-grand-père"
+
+#: assets/js/genealogy-tree.js:326
+msgctxt "kinship, female"
+msgid "Great-grandmother"
+msgstr "Arrière-grand-mère"
+
+#: assets/js/genealogy-tree.js:327
+msgctxt "kinship, male"
+msgid "Son"
+msgstr "Fils"
+
+#: assets/js/genealogy-tree.js:327
+msgctxt "kinship, female"
+msgid "Daughter"
+msgstr "Fille"
+
+#: assets/js/genealogy-tree.js:328
+msgctxt "kinship, male"
+msgid "Grandson"
+msgstr "Petit-fils"
+
+#: assets/js/genealogy-tree.js:328
+msgctxt "kinship, female"
+msgid "Granddaughter"
+msgstr "Petite-fille"
+
+#: assets/js/genealogy-tree.js:329
+msgctxt "kinship, male"
+msgid "Great-grandson"
+msgstr "Arrière-petit-fils"
+
+#: assets/js/genealogy-tree.js:329
+msgctxt "kinship, female"
+msgid "Great-granddaughter"
+msgstr "Arrière-petite-fille"
+
+#: assets/js/genealogy-tree.js:330
+msgctxt "kinship, male"
+msgid "Brother"
+msgstr "Frère"
+
+#: assets/js/genealogy-tree.js:330
+msgctxt "kinship, female"
+msgid "Sister"
+msgstr "Sœur"
+
+#: assets/js/genealogy-tree.js:331
+msgctxt "kinship, male"
+msgid "Uncle"
+msgstr "Tonton"
+
+#: assets/js/genealogy-tree.js:331
+msgctxt "kinship, female"
+msgid "Aunt"
+msgstr "Tata"
+
+#: assets/js/genealogy-tree.js:332
+msgctxt "kinship, male"
+msgid "Great-uncle"
+msgstr "Grand-oncle"
+
+#: assets/js/genealogy-tree.js:332
+msgctxt "kinship, female"
+msgid "Great-aunt"
+msgstr "Grand-tante"
+
+#: assets/js/genealogy-tree.js:333
+msgctxt "kinship, male"
+msgid "Nephew"
+msgstr "Neveu"
+
+#: assets/js/genealogy-tree.js:333
+msgctxt "kinship, female"
+msgid "Niece"
+msgstr "Nièce"
+
+#: assets/js/genealogy-tree.js:334
+msgctxt "kinship, male"
+msgid "Grandnephew"
+msgstr "Petit-neveu"
+
+#: assets/js/genealogy-tree.js:334
+msgctxt "kinship, female"
+msgid "Grandniece"
+msgstr "Petite-nièce"
+
+#: assets/js/genealogy-tree.js:335
+msgctxt "kinship, male"
+msgid "Cousin"
+msgstr "Cousin"
+
+#: assets/js/genealogy-tree.js:335
+msgctxt "kinship, female"
+msgid "Cousin"
+msgstr "Cousine"
+
+#: assets/js/genealogy-tree.js:336
+msgctxt "kinship, male"
+msgid "Second cousin"
+msgstr "Petit-cousin"
+
+#: assets/js/genealogy-tree.js:336
+msgctxt "kinship, female"
+msgid "Second cousin"
+msgstr "Petite-cousine"
+
+#: assets/js/genealogy-tree.js:337
+msgctxt "kinship, male"
+msgid "Husband"
+msgstr "Conjoint"
+
+#: assets/js/genealogy-tree.js:337
+msgctxt "kinship, female"
+msgid "Wife"
+msgstr "Conjointe"
+
+#: assets/js/genealogy-tree.js:338
+msgctxt "kinship, male"
+msgid "Stepfather"
+msgstr "Beau-père"
+
+#: assets/js/genealogy-tree.js:338
+msgctxt "kinship, female"
+msgid "Stepmother"
+msgstr "Belle-mère"
+
+#: assets/js/genealogy-tree.js:339
+msgctxt "kinship, male"
+msgid "Stepson"
+msgstr "Beau-fils"
+
+#: assets/js/genealogy-tree.js:339
+msgctxt "kinship, female"
+msgid "Stepdaughter"
+msgstr "Belle-fille"
+
+#: assets/js/genealogy-tree.js:340
+msgctxt "kinship, male"
+msgid "Father-in-law"
+msgstr "Beau-père"
+
+#: assets/js/genealogy-tree.js:340
+msgctxt "kinship, female"
+msgid "Mother-in-law"
+msgstr "Belle-mère"
+
+#: assets/js/genealogy-tree.js:341
+msgctxt "kinship, male"
+msgid "Son-in-law"
+msgstr "Gendre"
+
+#: assets/js/genealogy-tree.js:341
+msgctxt "kinship, female"
+msgid "Daughter-in-law"
+msgstr "Belle-fille"
+
+#: assets/js/genealogy-tree.js:342
+msgctxt "kinship, male"
+msgid "Brother-in-law"
+msgstr "Beau-frère"
+
+#: assets/js/genealogy-tree.js:342
+msgctxt "kinship, female"
+msgid "Sister-in-law"
+msgstr "Belle-sœur"
+
+#: assets/js/genealogy-tree.js:1218
+#: assets/js/genealogy-tree.js:1310
+msgid "Unknown"
+msgstr "Inconnu"
+
+#: assets/js/genealogy-tree.js:1321
+msgid "Biography"
+msgstr "Biographie"
+
+#: includes/meta-boxes.php:76
+msgid "Optional. Used to write “Born” correctly and to show the family relationship (“Aunt”, “Grandpa”…) on the cards; without it, no relationship is shown."
+msgstr "Facultatif. Sert à écrire correctement « Né » et à afficher le lien de parenté (« Tata », « Papi »…) sur les cartes ; sans cette information, aucun lien n’est affiché."

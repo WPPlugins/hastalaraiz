@@ -4,7 +4,7 @@ Tags: genealogy, family tree, ancestry, family, d3
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,32 +12,38 @@ Build interactive, compact family trees — blended families included — and di
 
 == Description ==
 
-**Alpha release.** HastaLaRaiz lets you record the people in your family and the unions that link them, then displays the result as an interactive family tree on any page or post.
+**Beta release.** HastaLaRaiz lets you record the people in your family and the unions that link them, then displays the result as an interactive family tree on any page or post.
 
 It was designed for real-life families: several successive partners, children from a previous relationship, half-siblings and step-parents are all drawn on the same tree.
 
 = Features =
 
-* **Individuals** with photo, birth date, death date and a free-text biography.
+* **Individuals** with photo, birth and death dates (a year alone is enough, and dates can be marked as approximate), an optional sex and a free-text biography.
 * **Families & unions** linking one or two parents to their children. A person can belong to several unions.
 * **Blended families**: successive partners are placed side by side, and the children of each union hang from the right couple.
 * **Compact layout**: siblings cascade diagonally by birth order (eldest highest and leftmost), so wide families take far less horizontal space. When no birth date is known, alphabetical order is used.
 * **Colour-coded generations** with a legend.
+* **Family relationships**: a logged-in member linked to a person sees each relative labelled from their own point of view (Mom, Grandpa, Aunt, Cousin, Brother-in-law…).
+* **Dashboard**: a 3-step getting-started guide, the state of your tree (people missing from the tree, missing birth dates) and the visibility setting.
 * **Detail card**: click on a person to open a full card (photo, dates, parents, partners, siblings, children, biography) over the tree, and jump from one relative to another.
 * **Whole tree at first sight**: the initial view (and the reset button) frames the entire tree.
 * **Living tree**: links grow from parents to children, and hand-drawn tendrils sprout along them, where leaves and flowers bloom and wilt. Animations are light on the CPU, limited to the visible part of the tree, and disabled when the visitor asks for reduced motion.
 * **Zoom & pan**, with a reset button.
 * **PDF export** of the whole tree as a vector file, sharp at any zoom level.
 
-= Usage =
+= Getting started in 3 steps =
 
-1. Create the people under *HastaLaRaiz → Individus*.
-2. Create the unions under *HastaLaRaiz → Familles & Unions*: choose one or two parents and tick their children.
-3. Add the shortcode `[hlraiz_genealogy_tree]` to any page or post.
+1. **Add the people.** Go to *HastaLaRaiz → People → Add person*. Type the first name (or full name) as the title, then optionally a photo, a birth date, a death date and a short biography. Repeat for each member of the family.
+2. **Link them with unions.** Go to *HastaLaRaiz → Families & Unions → Add union*. Pick one or two parents, tick their children, and publish. Create one union per couple: a person with two successive partners simply appears in two unions. The tree is built from these unions alone, so there is nothing else to draw.
+3. **Show the tree.** Create a page (or edit an existing one) and add the shortcode `[hlraiz_genealogy_tree]`, for example in a *Shortcode* block. Publish the page: the interactive tree appears, with zoom, detail cards and PDF export.
+
+That's it. Each new person or union you add shows up in the tree automatically.
+
+Optional: under *HastaLaRaiz*, you can make the tree visible to logged-in members only, and link a site account to a person so that they find their own card highlighted ("That's you!").
 
 = Privacy =
 
-The tree is public: the names, dates, photos and biographies of the people you publish are visible to every visitor of the page, and are also available through the REST endpoint `/wp-json/hlraiz/v1/genealogy`. Only publish information about living people with their consent, in accordance with the privacy laws that apply to you (GDPR in the European Union).
+By default the tree is public: the names, dates, photos and biographies of the people you publish are visible to every visitor of the page, and are also available through the REST endpoint `/wp-json/hlraiz/v1/genealogy`. You can restrict the tree, its data and the person pages to logged-in members under *HastaLaRaiz → Visibility*. Only publish information about living people with their consent, in accordance with the privacy laws that apply to you (GDPR in the European Union).
 
 = About the name =
 
@@ -57,8 +63,7 @@ The plugin bundles the following open-source libraries:
 
 1. Upload the `hastalaraiz` folder to `/wp-content/plugins/`, or install the plugin from *Plugins → Add New*.
 2. Activate the plugin from the *Plugins* menu.
-3. Add your people and families from the new *HastaLaRaiz* menu.
-4. Insert `[hlraiz_genealogy_tree]` in a page.
+3. Follow the 3 steps of *Getting started* above: add people, link them with unions, insert `[hlraiz_genealogy_tree]` in a page.
 
 == Frequently Asked Questions ==
 
@@ -76,7 +81,7 @@ By birth date, from the eldest (top left) to the youngest. People without a birt
 
 = Is the interface translated? =
 
-The interface is currently in French only. Translations will be possible through translate.wordpress.org in a future release.
+Yes. The plugin is fully translatable through translate.wordpress.org, and French, Spanish (Spain and Mexico), German, Italian and Brazilian Portuguese translations are bundled.
 
 == Screenshots ==
 
@@ -86,6 +91,13 @@ The interface is currently in French only. Translations will be possible through
 4. Editing a union.
 
 == Changelog ==
+
+= 0.5.0 =
+* New dashboard: getting started in 3 steps, tree overview with people to complete, help links.
+* Partial dates: year only or year and month, with an "approximate" option, displayed in the site language.
+* Optional sex field, used for grammatical agreement and relationship labels.
+* Relationship labels (Mom, Grandpa, Aunt, Cousin, in-laws…) on the cards for the logged-in member linked to a person.
+* Mexican Spanish translation bundled.
 
 = 0.4.0 =
 * Internationalization: all strings are now in English and translatable (PHP and JavaScript), with French, Spanish, German, Italian and Brazilian Portuguese translations bundled.
@@ -112,6 +124,9 @@ The interface is currently in French only. Translations will be possible through
 * First public alpha release.
 
 == Upgrade Notice ==
+
+= 0.5.0 =
+New dashboard, partial dates, optional sex field and relationship labels. Existing dates are kept as they are.
 
 = 0.4.0 =
 The plugin is now translatable; French, Spanish, German, Italian and Brazilian Portuguese translations are included.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HastaLaRaiz – Family Tree & Genealogy
  * Description: Interactive, compact family trees for WordPress, blended families included.
- * Version: 0.4.0
+ * Version: 0.5.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: bublboblz
@@ -34,6 +34,7 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/migration.php';
 
 // 1. D'abord, on enregistre les Custom Post Types (CPT) et le menu parent
 require_once plugin_dir_path( __FILE__ ) . 'includes/post-types.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/dashboard.php';
 
 // 2. Ensuite, on charge les Meta Boxes qui se rattachent à ces CPT
 require_once plugin_dir_path( __FILE__ ) . 'includes/meta-boxes.php';

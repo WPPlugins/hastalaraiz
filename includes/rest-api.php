@@ -54,6 +54,8 @@ function hlraiz_get_genealogy_data() {
             'wp_id'      => (int) $p->ID,
             'birth_date' => get_post_meta( $p->ID, '_hlraiz_birth_date', true ),
             'death_date' => get_post_meta( $p->ID, '_hlraiz_death_date', true ),
+            'birth_approx' => (bool) get_post_meta( $p->ID, '_hlraiz_birth_approx', true ),
+            'death_approx' => (bool) get_post_meta( $p->ID, '_hlraiz_death_approx', true ),
             'gender'     => get_post_meta( $p->ID, '_hlraiz_gender', true ),
             'photo'      => $photo_url ? $photo_url : '',
             'photo_large' => (string) get_the_post_thumbnail_url( $p->ID, 'large' ),

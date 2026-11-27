@@ -83,24 +83,3 @@ function hlraiz_register_admin_menu() {
     );
 }
 add_action( 'admin_menu', 'hlraiz_register_admin_menu' );
-
-/**
- * Vue de la page principale du menu "HastaLaRaiz"
- */
-function hlraiz_genealogie_dashboard_page() {
-    echo '<div class="wrap">';
-    echo '<h1>' . esc_html__( 'HastaLaRaiz – Family tree dashboard', 'hastalaraiz' ) . '</h1>';
-    echo '<p>' . esc_html__( 'Welcome to your family tree workspace. Use the submenus to manage your people and your families.', 'hastalaraiz' ) . '</p>';
-
-    $visibility = get_option( 'hlraiz_visibility', 'public' );
-    echo '<h2>' . esc_html__( 'Visibility', 'hastalaraiz' ) . '</h2>';
-    echo '<form method="post" action="' . esc_url( admin_url( 'options.php' ) ) . '">';
-    settings_fields( 'hlraiz_settings' );
-    echo '<p><label><input type="radio" name="hlraiz_visibility" value="public" ' . checked( $visibility, 'public', false ) . '> '
-        . esc_html__( 'Public: everyone can see the tree', 'hastalaraiz' ) . '</label></p>';
-    echo '<p><label><input type="radio" name="hlraiz_visibility" value="members" ' . checked( $visibility, 'members', false ) . '> '
-        . esc_html__( 'Members only: the tree, its data and the person pages require a logged-in account', 'hastalaraiz' ) . '</label></p>';
-    submit_button();
-    echo '</form>';
-    echo '</div>';
-}

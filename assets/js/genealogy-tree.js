@@ -1,5 +1,5 @@
     (function() {
-        const { __, sprintf } = wp.i18n;
+        const { __, _x, sprintf } = wp.i18n;
         function initGenealogyTree() {
             if (typeof d3 === "undefined") {
                 setTimeout(initGenealogyTree, 50);
@@ -272,6 +272,143 @@
                     parent_2: f.parent_2 ? String(f.parent_2) : '',
                     children: (f.children || []).map(c => String(c))
                 }));
+
+                // ---------------------------------------------------------------
+                // Dates partielles (« 1900 », « 1900-03 », « 1900-03-12 ») et accords
+                // ---------------------------------------------------------------
+                const pageLang = document.documentElement.lang || 'en';
+
+                function formatDate(value, approx, short) {
+                    let m = /^(\d{1,4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?$/.exec(String(value || '').trim());
+                    if (!m) return String(value || '');
+                    let y = +m[1], mo = m[2] ? +m[2] : 0, d = m[3] ? +m[3] : 0;
+                    let out = String(y);
+                    try {
+                        let date = new Date(Date.UTC(y, (mo || 1) - 1, d || 1));
+                        date.setUTCFullYear(y);
+                        if (mo && d) {
+                            out = date.toLocaleDateString(pageLang, short
+                                ? { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }
+                                : { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+                        } else if (mo) {
+                            out = date.toLocaleDateString(pageLang, short
+                                ? { month: '2-digit', year: 'numeric', timeZone: 'UTC' }
+                                : { month: 'long', year: 'numeric', timeZone: 'UTC' });
+                        }
+                    } catch (e) { /* format ISO conservé */ }
+                    if (approx) {
+                        /* translators: %s: an approximate date, e.g. "circa 1900". */
+                        out = short ? '~' + out : sprintf(__('circa %s', 'hastalaraiz'), out);
+                    }
+                    return out;
+                }
+
+                function genderIndex(person) {
+                    let g = person && person.gender;
+                    return g === 'male' ? 0 : (g === 'female' ? 1 : 2);
+                }
+
+                function bornUnknownLabel(person) {
+                    return [
+                        _x('Born: —', 'male', 'hastalaraiz'),
+                        _x('Born: —', 'female', 'hastalaraiz'),
+                        __('Born: —', 'hastalaraiz')
+                    ][genderIndex(person)];
+                }
+
+                // ---------------------------------------------------------------
+                // Liens de parenté vus depuis la fiche du membre connecté
+                // ---------------------------------------------------------------
+                // Chaque entrée : [masculin, féminin]. Sexe non précisé : pas d'étiquette.
+                const KINSHIP = {
+                    '1,0': [_x('Dad', 'kinship, male', 'hastalaraiz'), _x('Mom', 'kinship, female', 'hastalaraiz')],
+                    '2,0': [_x('Grandpa', 'kinship, male', 'hastalaraiz'), _x('Grandma', 'kinship, female', 'hastalaraiz')],
+                    '3,0': [_x('Great-grandfather', 'kinship, male', 'hastalaraiz'), _x('Great-grandmother', 'kinship, female', 'hastalaraiz')],
+                    '0,1': [_x('Son', 'kinship, male', 'hastalaraiz'), _x('Daughter', 'kinship, female', 'hastalaraiz')],
+                    '0,2': [_x('Grandson', 'kinship, male', 'hastalaraiz'), _x('Granddaughter', 'kinship, female', 'hastalaraiz')],
+                    '0,3': [_x('Great-grandson', 'kinship, male', 'hastalaraiz'), _x('Great-granddaughter', 'kinship, female', 'hastalaraiz')],
+                    '1,1': [_x('Brother', 'kinship, male', 'hastalaraiz'), _x('Sister', 'kinship, female', 'hastalaraiz')],
+                    '2,1': [_x('Uncle', 'kinship, male', 'hastalaraiz'), _x('Aunt', 'kinship, female', 'hastalaraiz')],
+                    '3,1': [_x('Great-uncle', 'kinship, male', 'hastalaraiz'), _x('Great-aunt', 'kinship, female', 'hastalaraiz')],
+                    '1,2': [_x('Nephew', 'kinship, male', 'hastalaraiz'), _x('Niece', 'kinship, female', 'hastalaraiz')],
+                    '1,3': [_x('Grandnephew', 'kinship, male', 'hastalaraiz'), _x('Grandniece', 'kinship, female', 'hastalaraiz')],
+                    '2,2': [_x('Cousin', 'kinship, male', 'hastalaraiz'), _x('Cousin', 'kinship, female', 'hastalaraiz')],
+                    '3,3': [_x('Second cousin', 'kinship, male', 'hastalaraiz'), _x('Second cousin', 'kinship, female', 'hastalaraiz')],
+                    'spouse': [_x('Husband', 'kinship, male', 'hastalaraiz'), _x('Wife', 'kinship, female', 'hastalaraiz')],
+                    'step-parent': [_x('Stepfather', 'kinship, male', 'hastalaraiz'), _x('Stepmother', 'kinship, female', 'hastalaraiz')],
+                    'step-child': [_x('Stepson', 'kinship, male', 'hastalaraiz'), _x('Stepdaughter', 'kinship, female', 'hastalaraiz')],
+                    'parent-in-law': [_x('Father-in-law', 'kinship, male', 'hastalaraiz'), _x('Mother-in-law', 'kinship, female', 'hastalaraiz')],
+                    'child-in-law': [_x('Son-in-law', 'kinship, male', 'hastalaraiz'), _x('Daughter-in-law', 'kinship, female', 'hastalaraiz')],
+                    'sibling-in-law': [_x('Brother-in-law', 'kinship, male', 'hastalaraiz'), _x('Sister-in-law', 'kinship, female', 'hastalaraiz')]
+                };
+
+                const parentsOf = {}, spousesOf = {};
+                families.forEach(f => {
+                    let ps = [f.parent_1, f.parent_2].filter(Boolean);
+                    f.children.forEach(c => { (parentsOf[c] = parentsOf[c] || new Set()); ps.forEach(p => parentsOf[c].add(p)); });
+                    if (ps.length === 2) {
+                        (spousesOf[ps[0]] = spousesOf[ps[0]] || new Set()).add(ps[1]);
+                        (spousesOf[ps[1]] = spousesOf[ps[1]] || new Set()).add(ps[0]);
+                    }
+                });
+
+                // Ancêtres d'un individu (lui compris) avec leur distance en générations.
+                function ancestorsOf(id) {
+                    let dist = new Map([[id, 0]]), queue = [id];
+                    while (queue.length) {
+                        let cur = queue.shift();
+                        (parentsOf[cur] || []).forEach(p => {
+                            if (!dist.has(p)) { dist.set(p, dist.get(cur) + 1); queue.push(p); }
+                        });
+                    }
+                    return dist;
+                }
+
+                // Clé de parenté par le sang : « montées,descentes » via l'ancêtre commun le plus proche.
+                function bloodKey(meAnc, id) {
+                    if (id === data.me) return null;
+                    let best = null;
+                    ancestorsOf(id).forEach((down, anc) => {
+                        if (meAnc.has(anc)) {
+                            let up = meAnc.get(anc);
+                            if (!best || up + down < best[0] + best[1]) best = [up, down];
+                        }
+                    });
+                    return best ? best.join(',') : null;
+                }
+
+                const kinshipCache = {};
+                function kinshipLabel(id) {
+                    if (!data.me || !personsMap[data.me] || id === data.me) return null;
+                    if (id in kinshipCache) return kinshipCache[id];
+                    let meAnc = kinshipCache._meAnc || (kinshipCache._meAnc = ancestorsOf(data.me));
+                    let key = bloodKey(meAnc, id);
+                    if (!key || !KINSHIP[key]) {
+                        let mySpouses = spousesOf[data.me] || new Set();
+                        let theirSpouses = [...(spousesOf[id] || [])];
+                        if (mySpouses.has(id)) {
+                            key = 'spouse';
+                        } else if (theirSpouses.some(s => bloodKey(meAnc, s) === '1,0')) {
+                            key = 'step-parent';         // conjoint d'un parent qui n'est pas mon parent
+                        } else if ([...mySpouses].some(s => (parentsOf[id] || new Set()).has(s))) {
+                            key = 'step-child';          // enfant de mon conjoint qui n'est pas le mien
+                        } else if ([...mySpouses].some(s => (parentsOf[s] || new Set()).has(id))) {
+                            key = 'parent-in-law';
+                        } else if (theirSpouses.some(s => bloodKey(meAnc, s) === '0,1')) {
+                            key = 'child-in-law';
+                        } else if (theirSpouses.some(s => bloodKey(meAnc, s) === '1,1')
+                            || [...mySpouses].some(s => [...(parentsOf[s] || [])].some(p => [...(parentsOf[id] || [])].includes(p)))) {
+                            key = 'sibling-in-law';
+                        } else {
+                            // Conjoint d'un oncle, d'une tante, d'un grand-parent… : même appellation familière.
+                            let k = theirSpouses.map(s => bloodKey(meAnc, s)).find(k => k === '2,1' || k === '3,1' || k === '2,0' || k === '3,0');
+                            key = k || null;
+                        }
+                    }
+                    let g = genderIndex(personsMap[id]);
+                    kinshipCache[id] = key && KINSHIP[key] && g < 2 ? KINSHIP[key][g] : null;
+                    return kinshipCache[id];
+                }
 
                 let allChildren = new Set();
                 families.forEach(f => f.children.forEach(c => allChildren.add(c)));
@@ -938,8 +1075,8 @@
 
                     // Tooltip natif SVG
                     let tooltipText = person.name || '';
-                    if (person.birth_date) tooltipText += '\n' + sprintf(__('Born: %s', 'hastalaraiz'), person.birth_date);
-                    if (person.death_date) tooltipText += '\n' + sprintf(__('Died: %s', 'hastalaraiz'), person.death_date);
+                    if (person.birth_date) tooltipText += '\n' + sprintf(__('Born: %s', 'hastalaraiz'), formatDate(person.birth_date, person.birth_approx));
+                    if (person.death_date) tooltipText += '\n' + sprintf(__('Died: %s', 'hastalaraiz'), formatDate(person.death_date, person.death_approx));
                     card.append("title").text(tooltipText);
                     if (personsMap[person.id]) personsMap[person.id]._depth = depth; // pour la navigation entre fiches
                     card.on("click", (event) => {
@@ -980,7 +1117,32 @@
                             .text(__('That’s you!', 'hastalaraiz'));
                     }
 
+                    // Lien de parenté avec le membre connecté : étiquette posée sur le bord supérieur
+                    let kin = kinshipLabel(person.id);
+                    if (kin) {
+                        let kinW = Math.min(cardWidth - 10, Math.round(kin.length * 5 + 16));
+                        let kinTag = card.append("g")
+                            .attr("class", "hlraiz-kin-tag")
+                            .attr("transform", `translate(${(cardWidth - kinW) / 2}, -8)`);
+                        kinTag.append("rect")
+                            .attr("width", kinW)
+                            .attr("height", 14)
+                            .attr("rx", 7)
+                            .attr("fill", theme.bg)
+                            .attr("stroke", theme.accent)
+                            .attr("stroke-width", 1);
+                        kinTag.append("text")
+                            .attr("x", kinW / 2)
+                            .attr("y", 10)
+                            .attr("text-anchor", "middle")
+                            .attr("font-size", "8.5px")
+                            .attr("font-weight", "700")
+                            .attr("fill", theme.text)
+                            .text(kin);
+                    }
+
                     // Badge de génération discret en haut à droite
+                    let badgeText = sprintf(/* translators: %d: generation number (short badge). */ __('G%d', 'hastalaraiz'), depth + 1);
                     let badgeW = 22;
                     let badgeH = 12;
                     let badgeX = cardWidth - badgeW - 5;
@@ -1003,7 +1165,7 @@
                         .attr("font-size", "8px")
                         .attr("font-weight", "700")
                         .attr("fill", theme.text)
-                        .text(sprintf(/* translators: %d: generation number (short badge). */ __('G%d', 'hastalaraiz'), depth + 1));
+                        .text(badgeText);
 
                     // Vignette photo avec masque rectangulaire ou placeholder
                     if (person.photo) {
@@ -1053,7 +1215,7 @@
                     }
 
                     // Nom de l'individu
-                    let displayName = person.name || 'Inconnu';
+                    let displayName = person.name || __('Unknown', 'hastalaraiz');
                     if (displayName.length > 11) {
                         displayName = displayName.substring(0, 10) + '…';
                     }
@@ -1067,7 +1229,7 @@
                         .text(displayName);
 
                     // Date de naissance
-                    let birthText = person.birth_date ? `° ${person.birth_date}` : __('Born: —', 'hastalaraiz');
+                    let birthText = person.birth_date ? `° ${formatDate(person.birth_date, person.birth_approx, true)}` : bornUnknownLabel(person);
                     if (birthText.length > 13) {
                         birthText = birthText.substring(0, 11) + '…';
                     }
@@ -1129,8 +1291,8 @@
                         : `<div class="hlraiz-detail-photo hlraiz-detail-initial">${escapeHtml((person.name || '?').trim().charAt(0).toUpperCase())}</div>`;
 
                     let dates = [];
-                    if (person.birth_date) dates.push(sprintf(escapeHtml(__('Born: %s', 'hastalaraiz')), `<strong>${escapeHtml(person.birth_date)}</strong>`));
-                    if (person.death_date) dates.push(sprintf(escapeHtml(__('Died: %s', 'hastalaraiz')), `<strong>${escapeHtml(person.death_date)}</strong>`));
+                    if (person.birth_date) dates.push(sprintf(escapeHtml(__('Born: %s', 'hastalaraiz')), `<strong>${escapeHtml(formatDate(person.birth_date, person.birth_approx))}</strong>`));
+                    if (person.death_date) dates.push(sprintf(escapeHtml(__('Died: %s', 'hastalaraiz')), `<strong>${escapeHtml(formatDate(person.death_date, person.death_approx))}</strong>`));
 
                     let rel = getRelatives(personId);
                     const section = (title, ids) => ids.length ? `
@@ -1145,7 +1307,8 @@
                         <div class="hlraiz-detail-head">
                             ${photoHtml}
                             <div>
-                                <h3 class="hlraiz-detail-name" id="hlraiz-detail-name">${escapeHtml(person.name || 'Inconnu')}</h3>
+                                <h3 class="hlraiz-detail-name" id="hlraiz-detail-name">${escapeHtml(person.name || __('Unknown', 'hastalaraiz'))}</h3>
+                                ${kinshipLabel(personId) ? `<span class="hlraiz-detail-gen hlraiz-detail-kin">${escapeHtml(kinshipLabel(personId))}</span>` : ''}
                                 ${depth !== undefined ? `<span class="hlraiz-detail-gen">${escapeHtml(theme.label || '')}</span>` : ''}
                                 ${data.me && personId === data.me ? `<span class="hlraiz-detail-me">${escapeHtml(__('That’s you!', 'hastalaraiz'))}</span>` : ''}
                             </div>
@@ -1155,7 +1318,7 @@
                         ${section(escapeHtml(__('Partner(s)', 'hastalaraiz')), rel.spouses)}
                         ${section(escapeHtml(__('Siblings', 'hastalaraiz')), rel.siblings)}
                         ${section(escapeHtml(__('Children', 'hastalaraiz')), rel.children)}
-                        ${person.bio ? `<div class="hlraiz-detail-section"><h4>Biographie</h4><div class="hlraiz-detail-bio">${person.bio}</div></div>` : ''}
+                        ${person.bio ? `<div class="hlraiz-detail-section"><h4>${escapeHtml(__('Biography', 'hastalaraiz'))}</h4><div class="hlraiz-detail-bio">${person.bio}</div></div>` : ''}
                         ${person.permalink ? `<a class="hlraiz-detail-permalink" href="${escapeHtml(person.permalink)}">${escapeHtml(__('View full page →', 'hastalaraiz'))}</a>` : ''}
                     `;
 

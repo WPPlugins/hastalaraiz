@@ -40,8 +40,7 @@ function hlraiz_admin_person_scripts( $hook ) {
 add_action( 'admin_enqueue_scripts', 'hlraiz_admin_person_scripts' );
 
 function hlraiz_person_metabox_callback( $post ) {
-    $birth_date   = get_post_meta( $post->ID, '_hlraiz_birth_date', true );
-    $death_date   = get_post_meta( $post->ID, '_hlraiz_death_date', true );
+    $gender       = (string) get_post_meta( $post->ID, '_hlraiz_gender', true );
     $thumbnail_id = get_post_thumbnail_id( $post->ID );
     $image_url    = $thumbnail_id ? wp_get_attachment_image_url( $thumbnail_id, 'thumbnail' ) : '';
 
@@ -68,14 +67,106 @@ function hlraiz_person_metabox_callback( $post ) {
 
 
     <p>
-        <label for="hlraiz_birth_date"><strong><?php esc_html_e( 'Date of birth:', 'hastalaraiz' ); ?></strong></label><br>
-        <input type="date" id="hlraiz_birth_date" name="hlraiz_birth_date" value="<?php echo esc_attr( $birth_date ); ?>" style="width: 100%; max-width: 250px;">
-    </p>
-    <p>
-        <label for="hlraiz_death_date"><strong><?php esc_html_e( 'Date of death:', 'hastalaraiz' ); ?></strong></label><br>
-        <input type="date" id="hlraiz_death_date" name="hlraiz_death_date" value="<?php echo esc_attr( $death_date ); ?>" style="width: 100%; max-width: 250px;">
+        <label for="hlraiz_gender"><strong><?php esc_html_e( 'Sex:', 'hastalaraiz' ); ?></strong></label><br>
+        <select id="hlraiz_gender" name="hlraiz_gender">
+            <?php foreach ( hlraiz_gender_options() as $value => $label ) : ?>
+                <option value="<?php echo esc_attr( $value ); ?>" <?php selected( $gender, $value ); ?>><?php echo esc_html( $label ); ?></option>
+            <?php endforeach; ?>
+        </select>
+        <span class="description"><?php esc_html_e( 'Optional. Used to write “Born” correctly and to show the family relationship (“Aunt”, “Grandpa”…) on the cards; without it, no relationship is shown.', 'hastalaraiz' ); ?></span>
     </p>
     <?php
+    hlraiz_date_fields( 'birth', __( 'Date of birth:', 'hastalaraiz' ), $post->ID );
+    hlraiz_date_fields( 'death', __( 'Date of death:', 'hastalaraiz' ), $post->ID );
+    ?>
+    <p class="description"><?php esc_html_e( 'Only the year is required: leave the month or the day empty when you do not know them.', 'hastalaraiz' ); ?></p>
+    <?php
+}
+
+/**
+ * Valeurs possibles du champ « sexe » (facultatif).
+ */
+function hlraiz_gender_options() {
+    return array(
+        ''       => __( 'Not specified', 'hastalaraiz' ),
+        'female' => __( 'Female', 'hastalaraiz' ),
+        'male'   => __( 'Male', 'hastalaraiz' ),
+        'other'  => __( 'Other', 'hastalaraiz' ),
+    );
+}
+
+/**
+ * Découpe une date partielle « AAAA », « AAAA-MM » ou « AAAA-MM-JJ ».
+ *
+ * @return array Année, mois et jour (chaînes vides si inconnus).
+ */
+function hlraiz_split_date( $value ) {
+    $parts = array( '', '', '' );
+    if ( preg_match( '/^(\d{1,4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?$/', trim( (string) $value ), $m ) ) {
+        $parts = array( $m[1], isset( $m[2] ) ? $m[2] : '', isset( $m[3] ) ? $m[3] : '' );
+    }
+    return $parts;
+}
+
+/**
+ * Champs de saisie d'une date partielle : année, mois et jour facultatifs, case « environ ».
+ */
+function hlraiz_date_fields( $kind, $label, $post_id ) {
+    global $wp_locale;
+    list( $year, $month, $day ) = hlraiz_split_date( get_post_meta( $post_id, "_hlraiz_{$kind}_date", true ) );
+    $approx = (bool) get_post_meta( $post_id, "_hlraiz_{$kind}_approx", true );
+    ?>
+    <p>
+        <label for="hlraiz_<?php echo esc_attr( $kind ); ?>_year"><strong><?php echo esc_html( $label ); ?></strong></label><br>
+        <input type="number" id="hlraiz_<?php echo esc_attr( $kind ); ?>_year" name="hlraiz_<?php echo esc_attr( $kind ); ?>_year" value="<?php echo esc_attr( $year ); ?>" min="1" max="2999" placeholder="<?php esc_attr_e( 'Year', 'hastalaraiz' ); ?>" style="width: 7em;">
+        <select name="hlraiz_<?php echo esc_attr( $kind ); ?>_month" aria-label="<?php esc_attr_e( 'Month', 'hastalaraiz' ); ?>">
+            <option value=""><?php esc_html_e( '— Month —', 'hastalaraiz' ); ?></option>
+            <?php for ( $m = 1; $m <= 12; $m++ ) : ?>
+                <option value="<?php echo esc_attr( $m ); ?>" <?php selected( (int) $month, $m ); ?>><?php echo esc_html( $wp_locale->get_month( $m ) ); ?></option>
+            <?php endfor; ?>
+        </select>
+        <input type="number" name="hlraiz_<?php echo esc_attr( $kind ); ?>_day" value="<?php echo esc_attr( $day ? (int) $day : '' ); ?>" min="1" max="31" placeholder="<?php esc_attr_e( 'Day', 'hastalaraiz' ); ?>" aria-label="<?php esc_attr_e( 'Day', 'hastalaraiz' ); ?>" style="width: 5em;">
+        <label style="margin-left: 8px;"><input type="checkbox" name="hlraiz_<?php echo esc_attr( $kind ); ?>_approx" value="1" <?php checked( $approx ); ?>> <?php esc_html_e( 'approximate', 'hastalaraiz' ); ?></label>
+    </p>
+    <?php
+}
+
+/**
+ * Enregistre une date partielle sous la forme « AAAA », « AAAA-MM » ou « AAAA-MM-JJ ».
+ */
+function hlraiz_save_date_fields( $post_id, $kind ) {
+    // phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce vérifié par l'appelant.
+    if ( ! isset( $_POST[ "hlraiz_{$kind}_year" ] ) ) {
+        return;
+    }
+    $year  = absint( $_POST[ "hlraiz_{$kind}_year" ] );
+    $month = isset( $_POST[ "hlraiz_{$kind}_month" ] ) ? absint( $_POST[ "hlraiz_{$kind}_month" ] ) : 0;
+    $day   = isset( $_POST[ "hlraiz_{$kind}_day" ] ) ? absint( $_POST[ "hlraiz_{$kind}_day" ] ) : 0;
+    $approx = ! empty( $_POST[ "hlraiz_{$kind}_approx" ] );
+    // phpcs:enable
+
+    $value = '';
+    if ( $year ) {
+        $value = sprintf( '%04d', $year );
+        if ( $month >= 1 && $month <= 12 ) {
+            $value .= sprintf( '-%02d', $month );
+            if ( $day && checkdate( $month, $day, $year ) ) {
+                $value .= sprintf( '-%02d', $day );
+            }
+        }
+    }
+
+    if ( '' === $value ) {
+        delete_post_meta( $post_id, "_hlraiz_{$kind}_date" );
+        delete_post_meta( $post_id, "_hlraiz_{$kind}_approx" );
+        return;
+    }
+    update_post_meta( $post_id, "_hlraiz_{$kind}_date", $value );
+    if ( $approx ) {
+        update_post_meta( $post_id, "_hlraiz_{$kind}_approx", '1' );
+    } else {
+        delete_post_meta( $post_id, "_hlraiz_{$kind}_approx" );
+    }
 }
 
 function hlraiz_save_person_metabox( $post_id ) {
@@ -83,11 +174,16 @@ function hlraiz_save_person_metabox( $post_id ) {
     if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
     if ( ! current_user_can( 'edit_post', $post_id ) ) return;
 
-    if ( isset( $_POST['hlraiz_birth_date'] ) ) {
-        update_post_meta( $post_id, '_hlraiz_birth_date', sanitize_text_field( wp_unslash( $_POST['hlraiz_birth_date'] ) ) );
+    foreach ( array( 'birth', 'death' ) as $kind ) {
+        hlraiz_save_date_fields( $post_id, $kind );
     }
-    if ( isset( $_POST['hlraiz_death_date'] ) ) {
-        update_post_meta( $post_id, '_hlraiz_death_date', sanitize_text_field( wp_unslash( $_POST['hlraiz_death_date'] ) ) );
+    if ( isset( $_POST['hlraiz_gender'] ) ) {
+        $gender = sanitize_key( wp_unslash( $_POST['hlraiz_gender'] ) );
+        if ( isset( hlraiz_gender_options()[ $gender ] ) && '' !== $gender ) {
+            update_post_meta( $post_id, '_hlraiz_gender', $gender );
+        } else {
+            delete_post_meta( $post_id, '_hlraiz_gender' );
+        }
     }
     if ( isset( $_POST['hlraiz_photo_id'] ) ) {
         $photo_id = intval( $_POST['hlraiz_photo_id'] );
